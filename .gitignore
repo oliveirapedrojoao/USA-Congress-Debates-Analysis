@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dados brutos e intermédios do pipeline (cerca de 12 GB; regeráveis)
+work/
+
+# Arquivos grandes: depositar no Zenodo
+*.zip
+*.tar.gz
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Segredos (chaves de API)
+.env
+*.key
+*.whl

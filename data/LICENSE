@@ -1,0 +1,21 @@
+Dados derivados — Cuba no Congresso dos EUA (1789–2026)
+Copyright (c) 2026 João Pedro Oliveira
+
+Os conjuntos de dados produzidos por este projeto, nas pastas data/ e docs/data/,
+são disponibilizados sob a licença Creative Commons Attribution 4.0 International
+(CC BY 4.0).
+
+Pode partilhar e adaptar estes dados para qualquer fim, incluindo comercial,
+desde que atribua a autoria, indique a licença e assinale as alterações feitas.
+
+Texto completo da licença: https://creativecommons.org/licenses/by/4.0/legalcode
+Resumo: https://creativecommons.org/licenses/by/4.0/deed.pt
+
+Fontes de terceiros:
+- Os textos dos debates do Congresso são obras do governo federal dos EUA e estão
+  em domínio público (17 U.S.C. § 105).
+- Os trechos derivados do corpus de Gentzkow, Shapiro e Taddy (Stanford Libraries,
+  1873–2017) estão sujeitos à licença Open Data Commons Attribution (ODC-By 1.0),
+  que obriga a citar essa fonte.
+- Os dados de partidos vêm do Voteview e devem ser citados conforme indicado em
+  https://voteview.com/.

@@ -1,0 +1,97 @@
+era,posicao,orador,estado,partido,passagens
+e1,1,William Eustis,MA,Outro/desconhecido,2
+e1,2,"Thomas, Jr. Newton",VA,Outro/desconhecido,2
+e1,3,George Smith,PA,Outro/desconhecido,2
+e1,4,John Fabyan Parrott,NH,Outro/desconhecido,2
+e1,5,Philip Barton Key,MD,Federalista,2
+e1,6,Wiley Thompson,GA,Outro/desconhecido,1
+e1,7,Matthew Lyon,KY,Outro/desconhecido,1
+e1,8,John Ross,PA,Outro/desconhecido,1
+e2,1,Churchill Caldom Cambreleng,NY,Democrata,6
+e2,2,John Quincy Adams,MA,Whig,6
+e2,3,Edward Everett,MA,Outro/desconhecido,6
+e2,4,Robert John Walker,MS,Democrata,5
+e2,5,George Evans,ME,Whig,5
+e2,6,Titus Brown,NH,Outro/desconhecido,4
+e2,7,Daniel Webster,MA,Whig,4
+e2,8,Davis,,,4
+e3,1,John Slidell,LA,Democrata,26
+e3,2,Lewis Cass,MI,Democrata,19
+e3,3,Stephen Russell Mallory,FL,Democrata,16
+e3,4,Robert Mercer Taliaferro Hunter,VA,Democrata,13
+e3,5,James Murray Mason,VA,Democrata,13
+e3,6,Seward,,,13
+e3,7,William Hawkins Polk,TN,Democrata,13
+e3,8,Judah Philip Benjamin,LA,Democrata,12
+e4,1,Call,,Democrata,66
+e4,2,Sherman,,Republicano,35
+e4,3,Morgan,,Democrata,35
+e4,4,Nathaniel Prentice Banks,MA,Republicano,32
+e4,5,Gibson,,Democrata,30
+e4,6,Charles Sumner,MA,Republicano,25
+e4,7,Vest,,Democrata,25
+e4,8,Hale,,Republicano,24
+e5,1,Morgan,,Democrata,250
+e5,2,Allen,,Populista,122
+e5,3,Hale,,Republicano,116
+e5,4,Hoar,,Republicano,115
+e5,5,Bacon,,Democrata,114
+e5,6,Teller,,Democrata,109
+e5,7,Foraker,,Republicano,84
+e5,8,Spooner,,Republicano,79
+e6,1,Smoot,,Republicano,246
+e6,2,Fletcher,,Democrata,126
+e6,3,Broussard,,Democrata,124
+e6,4,Simmons,,Republicano,120
+e6,5,Copeland,,Democrata,105
+e6,6,Harrison,,Democrata,94
+e6,7,Lodge,,Republicano,88
+e6,8,Bristow,,Republicano,80
+e7,1,Crawford,,Republicano,95
+e7,2,Ellender,,Democrata,79
+e7,3,Long,,Democrata,56
+e7,4,Langer,,,47
+e7,5,Vandenberg,,Republicano,45
+e7,6,Omahoney,,Democrata,43
+e7,7,OHARA of Illinois,Illinois,,42
+e7,8,Treadway,,Republicano,37
+e8,1,Smathers,,Democrata,132
+e8,2,Morse,,Republicano,113
+e8,3,Keating,,Republicano,111
+e8,4,Humphrey,,Democrata,105
+e8,5,ROGERS of Florida,Florida,,88
+e8,6,Alger,,,70
+e8,7,Flood,,Democrata,69
+e8,8,Cramer,,,68
+e9,1,Fascell,,,280
+e9,2,Helms,,Republicano,231
+e9,3,ROGERS of Florida,Florida,Democrata,228
+e9,4,Ashbrook,,Republicano,205
+e9,5,Pepper,,,192
+e9,6,Thurmond,,Republicano,186
+e9,7,Cramer,,,173
+e9,8,McDONALD,,,170
+e10,1,Ros-Lehtinen,,Republicano,430
+e10,2,LINCOLN DIAZ-BALART of Florida,Florida,Republicano,220
+e10,3,Diaz-Balart,,,186
+e10,4,Menendez,,Democrata,171
+e10,5,Graham,,Republicano,113
+e10,6,Dorgan,,Democrata,111
+e10,7,Dodd,,Democrata,107
+e10,8,Helms,,Republicano,103
+e11,1,Ros-Lehtinen,,Republicano,57
+e11,2,Durbin,,Democrata,26
+e11,3,Leahy,,Democrata,15
+e11,4,Jackson Lee,,Democrata,14
+e11,5,Lee,,Democrata,14
+e11,6,Rubio,,Republicano,12
+e11,7,Menendez,,Democrata,10
+e11,8,Cruz,,Republicano,10
+e12,1,Glenn Grothman,WI,Republicano,45
+e12,2,Speaker,,,40
+e12,3,Ileana Ros-Lehtinen,FL,Republicano,39
+e12,4,Mario Diaz-Balart,FL,Republicano,35
+e12,5,Richard Joseph Durbin,IL,Democrata,31
+e12,6,Robert Menendez,NJ,Democrata,27
+e12,7,Carlos A. Gimenez,FL,Republicano,26
+e12,8,Patrick Joseph Leahy,VT,Democrata,25

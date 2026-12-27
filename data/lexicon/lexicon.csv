@@ -1,0 +1,49 @@
+familia,chave,expressao_regular
+mencao,core,\b(Cuba|Cubas|Cuban|Cubans|Cubano|Cubanos|Cnba|Cuha|Cnban|Cuhan|Havana|Havanas|Havanna|Havannah|Havanah|Ilavana|Havaua|Habana)\b
+localidade_eua_excluida,town_1,"\b(?:Cuba|Havana)\s*,\s*(N\.\s?Y|New\s+York|Mo|Missouri|Ill|Illinois|Kans?|Kansas|Ala|Alabama|N\.\s?Mex|New\s+Mexico|Ohio|Wis|Wisconsin|Tenn|Tennessee|Ky|Kentucky|Fla|Florida|Ark|Arkansas|N\.\s?Dak|North\s+Dakota|Tex|Texas|Ind|Indiana|Pa|Pennsylvania|Va|Virginia|N\.\s?C|Miss|Mississippi|Ga|Georgia|Iowa|Nebr|Nebraska|Oreg|Oregon|Calif|California|Okla|Oklahoma)\b\.?"
+localidade_eua_excluida,town_2,"\b(?:Cuba|Havana)\s*,\s*(?:in\s+the\s+)?(?:county|state)\s+of\b"
+localidade_eua_excluida,town_3,\b(?:Cuba|Havana)\s+(?:City|Township|Lake|Center|Rushford)\b
+localidade_eua_excluida,town_4,\b(?:town|village|township|post[- ]?office|postmaster|post-master|county)\s+(?:of|at)\s+(?:Cuba|Havana)\b(?!n)
+localidade_eua_excluida,town_5,\bAllegany\s+County\b
+localidade_eua_excluida,town_6,\bCuba\s+Gooding\b
+localidade_eua_excluida,town_7,\b(?:Cuba|Havana)\.\s+(?:Ill|Ala|Fla|Mo|N\.\s?Y|N\.\s?Mex|N\.\s?Dak|Kans|Ark|Tex|Wis|Tenn|Ky)\.(?=\s)
+localidade_eua_excluida,town_8,"\b(?:Cuba|Havana)\.\s+(?:Missouri|New\s+Mexico|Kansas|North\s+Dakota|Alabama|Illinois|New\s+York)[.,;]"
+localidade_eua_excluida,town_9,\bNational\s+Bank\s+of\s+(?:Cuba|Havana)\b(?=\W+N)
+enquadramento,geoestrategia,gulf|gulf\s+stream|florida\s+(?:straits|strait)|straits|key\s+to|keys|mississippi|naval\s+station|coaling\s+station|strategic\w*|ninety\s+miles|90\s+miles|caribbean|isthmus|panama\s+canal|sea\s+lanes|west\s+indies|antilles|windward\s+passage
+enquadramento,anexacao,annex\w*|acquisition|acquire\w*|purchas\w*|manifest\s+destiny|cession|transfer\w*|incorporat\w*|possession\s+of\s+(?:the\s+island|cuba)|ripe\s+fruit
+enquadramento,escravatura,slave\w*|slavery|slaveholding|coolie\w*|emancipat\w*|abolition\w*|servile|negro\w*|african\s+(?:slave|trade)
+enquadramento,pirataria,pirat\w*|piracy|privateer\w*|buccaneer\w*|freebooter\w*
+enquadramento,espanha_colonia,spain|spanish|spaniard\w*|captain[- ]general|colonial|colony|madrid|weyler|reconcentra\w*|mother\s+country|crown\s+of\s+spain
+enquadramento,independencia,independen\w*|insurgen\w*|insurrection\w*|patriot\w*|belligeren\w*|cuba\s+libre|free\s+cuba|junta|liberty|liberties|filibuster\w*|lopez|struggl\w+\s+for\s+(?:liberty|freedom|independence)
+enquadramento,guerra_intervencao,war|wars|intervention|interven\w*|army|navy|troops|maine|battleship\w*|invasion|invad\w*|military|marines|occupation|blockade|quarantine|bay\s+of\s+pigs
+enquadramento,protetorado,platt|protectorate|self[- ]government|sovereign\w*|stable\s+government|tutelage|pacification|pacify|guardian\w*|teller|fit\s+for|capable\s+of\s+self
+enquadramento,comercio_acucar,sugar\w*|tobacco|cigar\w*|molasses|reciproc\w*|tariff\w*|dut(?:y|ies)|trade|commerc\w*|import\w*|export\w*|quota\w*|market\w*|rum|nickel
+enquadramento,comunismo_guerra_fria,communis\w*|soviet\w*|khrushchev|kremlin|moscow|marxis\w*|marxist[- ]leninist|satellite|iron\s+curtain|missile\w*|nuclear|subversi\w*|red\s+china|castroism|guerrilla\w*|cold\s+war|u\.?s\.?s\.?r
+enquadramento,sancoes_embargo,embargo\w*|sanction\w*|trade\s+restrictions?|helms[- ]burton|libertad|cuban\s+democracy\s+act|torricelli|ofac|trading\s+with\s+the\s+enemy|travel\s+ban|restricted\s+list|blocked\s+assets
+enquadramento,direitos_humanos,human\s+rights|political\s+prisoner\w*|prisoners\s+of\s+conscience|dissident\w*|democra\w*|free\s+elections?|freedom\s+of\s+(?:speech|expression|religion|the\s+press|assembly)|repress\w*|persecut\w*|ladies\s+in\s+white|damas\s+de\s+blanco|totalitarian\w*|tyrann\w*|dictator\w*|oppress\w*
+enquadramento,migracao_exilio,refugee\w*|exile\w*|emigr\w*|immigra\w*|migra\w*|boatlift|mariel|rafters?|balsero\w*|wet[- ]foot|dry[- ]foot|parole\w*|asylum|adjustment\s+act|freedom\s+flights?|boat\s+people
+enquadramento,seguranca_terrorismo,terror\w*|state\s+sponsors?|espionage|spy|spies|spying|intelligence|havana\s+syndrome|directed\s+energy|national\s+security|narcotics|drug\s+traffick\w*|hijack\w*|threat\w*|menace
+enquadramento,normalizacao,normaliz\w*|normalis\w*|engagement|engage|diplomatic\s+relations|embass\w*|reconcil\w*|dialog\w*|rapprochement|lift(?:ing)?\s+(?:the\s+)?embargo|end(?:ing)?\s+(?:the\s+)?embargo|travel\s+to\s+cuba|people[- ]to[- ]people
+enquadramento,guantanamo,guantanamo|gitmo|detainee\w*
+designacao,ilha_de_cuba,(?:the\s+)?island\s+of\s+cuba
+designacao,perola_antilhas,(?:queen|pearl|gem|key|jewel)\s+of\s+the\s+antilles|ever[- ]faithful\s+isle
+designacao,cuba_sofredora,(?:unhappy|suffering|bleeding|starving|poor|struggling|oppressed|downtrodden|prostrate|stricken|unfortunate)\s+cuba
+designacao,cuba_livre,free\s+cuba|cuba\s+libre|independent\s+cuba|cuba\s+(?:must|shall|ought\s+to)\s+be\s+free
+designacao,dominio_espanhol,spanish\s+(?:rule|misrule|tyranny|despotism|oppression|domination|yoke|government\s+in\s+cuba|cruelty|barbarit\w*)
+designacao,patriotas_insurgentes,cuban\s+(?:patriots|insurgents|revolutionists|revolutionaries|rebels)|(?:the\s+)?insurgents\s+(?:in|of)\s+cuba
+designacao,republica_vizinha,sister\s+republic|(?:our|a)\s+(?:near\s+|nearest\s+|close\s+|good\s+)?neighbou?rs?|republic\s+of\s+cuba|cuban\s+republic
+designacao,cuba_de_castro,castro'?s\s+cuba|castro\s+cuba|fidel\s+castro'?s?\s+cuba
+designacao,regime_castro,castro\s+(?:regime|government|dictatorship|brothers|tyranny|communists?)|castro\s+(?:and\s+his\s+)?(?:thugs|henchmen)
+designacao,cuba_comunista,communist\s+cuba|red\s+cuba|soviet\s+cuba|cuba\s+(?:is|as)\s+a\s+(?:soviet\s+)?satellite|soviet\s+satellite|communist\s+(?:regime|government|dictatorship)\s+(?:in|of)\s+cuba|cuban\s+communis\w+
+designacao,regime_cubano,cuban\s+regime|regime\s+in\s+(?:cuba|havana)|havana\s+regime|cuban\s+dictatorship|dictatorship\s+in\s+(?:cuba|havana)
+designacao,povo_cubano,(?:the\s+)?cuban\s+people|(?:the\s+)?people\s+of\s+cuba
+designacao,governo_cubano,cuban\s+government|government\s+of\s+cuba
+designacao,noventa_milhas,(?:ninety|90)\s+miles
+designacao,patrocinador_terrorismo,state\s+sponsors?\s+of\s+terror\w*
+designacao,exilio_cubano_americano,cuban[- ]americans?|cuban\s+exiles?|cuban\s+community|cuban\s+refugees
+atitude,hostil,\b(tyrann\w*|despot\w*|oppress\w*|brutal\w*|cruel\w*|barbar\w*|atrocit\w*|butcher\w*|thug\w*|murder\w*|repress\w*|menace|threat\w*|enemy|enemies|hostile|outlaw|criminal|evil|totalitarian|dictator\w*|tyrant\w*)\b
+atitude,simpatia,\b(brave\w*|heroic\w*|gallant\w*|suffer\w*|starv\w*|struggl\w*|friend\w*|neighbou?r\w*|sympath\w*|humanit\w*|liberty|freedom|aspiration\w*|courage\w*|noble)\b
+atitude,tutela,\b(tutelage|ward|wards|guardian\w*|protect\w*|fit\s+for|unfit|capable|incapable|civiliz\w*|uplift\w*|stable\s+government|self[- ]government|guide|guidance|benevolen\w*|child|children\s+of)\b
+atitude,alvo_espanha,\b(spain|spanish|spaniards?|weyler|captain[- ]general|madrid)\b
+atitude,alvo_governo,\b(castro\w*|regime|communist\s+government|cuban\s+government|government\s+of\s+cuba|havana\s+regime|dictatorship|fidel|raul|diaz[- ]canel)\b
+atitude,alvo_povo,\b(cuban\s+people|people\s+of\s+cuba|cubans|patriots|insurgents|dissidents|exiles)\b
