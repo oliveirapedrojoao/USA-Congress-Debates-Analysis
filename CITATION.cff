@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Se você usar estes dados ou este código, cite-os conforme os metadados abaixo."
+title: "Cuba no Congresso dos EUA: análise computacional do discurso"
+type: software
+authors:
+  - family-names: "Oliveira"
+    given-names: "João Pedro"
+repository-code: "https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis"
+license: MIT
+keywords:
+  - Cuba
+  - U.S. Congress
+  - Congressional Record
+  - discourse analysis
+  - computational text analysis
+  - natural language processing
