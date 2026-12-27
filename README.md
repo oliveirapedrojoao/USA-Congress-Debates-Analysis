@@ -15,6 +15,13 @@ Este repositório guarda os dados, as tabelas e o site do estudo sobre a forma c
 | Épocas de análise | 12 |
 | Língua do corpus | inglês · Língua da documentação e do site: português |
 
+## Segundo estudo: data centers no parlamento (1957–2026)
+
+O mesmo repositório guarda também o estudo **[Data centers no parlamento: Congresso dos EUA e Assembleia da República, 1957–2026](docs/data-centers/)**. Mostra como os data centers entraram nos debates dos dois parlamentos: como arquivo de ciência e ficheiro de cidadãos, depois como informática do Estado e, por fim, como infraestrutura que consome energia. Inclui a votação de 2026 no Congresso, as 58 propostas e a rede de subscritores, o caso de Sines na Assembleia, as conclusões, a metodologia e a forma de citar.
+
+- Site: https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/data-centers/
+- Dados (CSV) e dicionário de dados: [`docs/data-centers/`](docs/data-centers/README.md)
+
 ## Estrutura do repositório
 
 ```
@@ -26,7 +33,8 @@ Este repositório guarda os dados, as tabelas e o site do estudo sobre a forma c
 │   │   ├── extra.json         bandeira-gráfico, macro-temas, coocorrência, dicionários
 │   │   ├── explorer.json      amostra de 2 662 passagens com texto e ligação à fonte
 │   │   └── text.js            textos do site
-│   └── img/                   recortes das páginas originais citadas na secção «Vozes»
+│   ├── img/                   recortes das páginas originais citadas na secção «Vozes»
+│   └── data-centers/          segundo estudo: site, gráficos e CSV sobre data centers no parlamento
 ├── data/
 │   ├── processed/             uma tabela CSV por análise + cópia dos JSON de resultados
 │   ├── lexicon/lexicon.csv    todas as expressões regulares usadas
