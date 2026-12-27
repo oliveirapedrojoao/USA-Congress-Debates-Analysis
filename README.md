@@ -4,6 +4,8 @@
 
 Este repositório guarda os dados, as tabelas e o site do estudo sobre a forma como o Congresso dos Estados Unidos falou de Cuba ao longo de 237 anos de debate.
 
+**🌐 Site do estudo: [oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis](https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/)**. Inclui gráficos interativos, um explorador de passagens, as conclusões, a metodologia e a forma de citar.
+
 > **English summary.** A computational text analysis of how the U.S. Congress discussed Cuba from 1789 to 2026, drawing on the four series of congressional debates. About 2.45 billion words were read and 52,576 passages about Cuba were found. Each passage is a window of 141 words around each mention, annotated with explicit regular-expression dictionaries for frames, designations and stance. The results are published as a static website in `docs/` and as open CSV tables in `data/`.
 
 | | |
@@ -19,7 +21,7 @@ Este repositório guarda os dados, as tabelas e o site do estudo sobre a forma c
 
 ```
 .
-├── docs/                      site estático (pronto para GitHub Pages)
+├── docs/                      site estático, publicado no GitHub Pages
 │   ├── index.html             ensaio de dados: gráficos, explorador, metodologia, citação
 │   ├── data/
 │   │   ├── analysis.json      resultados agregados (atenção, enquadramentos, keyness, partidos…)
@@ -82,7 +84,7 @@ python3 -m http.server -d docs      # abrir http://localhost:8000
 python3 scripts/export_tables.py
 ```
 
-**Publicar o site:** em *Settings → Pages*, escolha a branch `main` e a pasta `/docs`.
+**Site publicado:** https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/. O GitHub Pages publica a pasta `/docs` do ramo `main`, e cada alteração em `docs/` fica online um ou dois minutos depois do push.
 
 ## Estado da disponibilização
 
