@@ -15,16 +15,6 @@ Este repositório guarda os dados, as tabelas e o site do estudo sobre a forma c
 | Épocas de análise | 12 |
 | Língua do corpus | inglês · Língua da documentação e do site: português |
 
-## Principais resultados
-
-1. **O pico de atenção foi em 1898–1903, não na crise dos mísseis.** Em 1903 houve 709 menções por milhão de palavras, dez vezes a média de 69. Em 1963 foram 493.
-2. **Cuba deixou de ser um lugar e passou a ser um ator político.** «the island of Cuba» desce de 27 para 1 ocorrência por 100 passagens, entre 1895–1902 e 2017–2026. «the Castro regime» chega a 42 em 2014–2016.
-3. **A separação entre povo e governo é a figura retórica mais estável.** A simpatia pelo povo cubano fica em 8–10 frases por 100 passagens. A condenação muda de alvo: de Espanha (6,2 → 0,2) para o governo cubano (0,1 → 19,3).
-4. **O tema mais duradouro é o económico.** Entre 1934 e 1958, 64% das passagens têm vocabulário de comércio, açúcar e tarifas.
-5. **Os partidos distinguem-se sobretudo pelas palavras.** Em 2014–2016, os republicanos dizem «the Castro regime» 57 vezes por 100 passagens e os democratas 30.
-
-As oito conclusões, com os gráficos e os limites de cada uma, estão no site (`docs/index.html`).
-
 ## Estrutura do repositório
 
 ```
