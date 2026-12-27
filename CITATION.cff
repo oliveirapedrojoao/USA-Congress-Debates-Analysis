@@ -1,7 +1,16 @@
 cff-version: 1.2.0
-message: "Se você usar estes dados ou este código, cite-os conforme os metadados abaixo."
-title: "Cuba no Congresso dos EUA: análise computacional do discurso"
-type: software
+message: "Se usar os resultados, os dados ou o código, cite este projeto conforme os metadados abaixo."
+title: "Cuba no Congresso dos EUA (1789–2026): análise textual computacional dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record"
+abstract: >-
+  Análise textual computacional da forma como o Congresso dos EUA falou de Cuba
+  entre 1789 e 2026. Foram lidas cerca de 2,45 mil milhões de palavras dos
+  Annals of Congress, Register of Debates, Congressional Globe e Congressional
+  Record, e isoladas 52 576 passagens sobre Cuba, anotadas com dicionários
+  explícitos de enquadramentos, designações e atitude. Inclui as tabelas de
+  resultados, os dicionários, uma amostra de passagens e um site interativo.
+type: dataset
+version: 1.0.0
+date-released: "2026-12-27"
 authors:
   - family-names: "Oliveira"
     given-names: "João Pedro"
@@ -9,8 +18,54 @@ repository-code: "https://github.com/oliveirapedrojoao/USA-Congress-Debates-Anal
 license: MIT
 keywords:
   - Cuba
+  - Congresso dos EUA
   - U.S. Congress
   - Congressional Record
-  - discourse analysis
+  - Congressional Globe
+  - Annals of Congress
+  - humanidades digitais
+  - digital humanities
+  - análise de discurso
   - computational text analysis
-  - natural language processing
+references:
+  - type: data
+    title: "Congressional Record for the 43rd–114th Congresses: Parsed Speeches and Phrase Counts"
+    authors:
+      - family-names: "Gentzkow"
+        given-names: "Matthew"
+      - family-names: "Shapiro"
+        given-names: "Jesse M."
+      - family-names: "Taddy"
+        given-names: "Matt"
+    year: 2018
+    publisher:
+      name: "Stanford Libraries"
+    url: "https://data.stanford.edu/congress_text"
+    license: ODC-By-1.0
+  - type: data
+    title: "Congressional Record (daily edition)"
+    authors:
+      - name: "U.S. Government Publishing Office"
+    url: "https://www.govinfo.gov/app/collection/crec"
+  - type: data
+    title: "Annals of Congress, Register of Debates in Congress and Congressional Globe (microfilm scans and OCR text)"
+    authors:
+      - name: "Internet Archive"
+    url: "https://archive.org/details/pub_united-states-congress-congressional-globe"
+  - type: database
+    title: "Voteview: Congressional Roll-Call Votes Database"
+    authors:
+      - family-names: "Lewis"
+        given-names: "Jeffrey B."
+      - family-names: "Poole"
+        given-names: "Keith"
+      - family-names: "Rosenthal"
+        given-names: "Howard"
+      - family-names: "Boche"
+        given-names: "Adam"
+      - family-names: "Rudkin"
+        given-names: "Aaron"
+      - family-names: "Sonnet"
+        given-names: "Luke"
+    year: 2026
+    url: "https://voteview.com/"

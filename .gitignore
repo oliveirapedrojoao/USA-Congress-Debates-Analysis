@@ -1,26 +1,16 @@
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
 .venv/
 venv/
-env/
 .ipynb_checkpoints/
 
-# R
-.Rhistory
-.RData
-.Rproj.user/
+# Dados brutos e intermédios do pipeline (cerca de 12 GB; regeráveis)
+work/
 
-# Dados intermediários (regeráveis a partir de raw/)
-data/interim/*
-!data/interim/.gitkeep
-
-# Arquivos grandes / binários de modelos
+# Arquivos grandes: depositar no Zenodo
 *.zip
 *.tar.gz
-*.pkl
-*.parquet.tmp
 
 # Sistema / editores
 .DS_Store
@@ -28,6 +18,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Segredos (chaves de API, ex.: api.govinfo.gov / api.congress.gov)
+# Segredos (chaves de API)
 .env
 *.key
