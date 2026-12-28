@@ -4,7 +4,9 @@
 
 Este repositório guarda os dados, as tabelas e o site do estudo sobre a forma como o Congresso dos Estados Unidos falou de Cuba ao longo de 237 anos de debate.
 
-> **English summary.** A computational text analysis of how the U.S. Congress discussed Cuba from 1789 to 2026, drawing on the four series of congressional debates. About 2.45 billion words were read and 52,576 passages about Cuba were found. Each passage is a window of 141 words around each mention, annotated with explicit regular-expression dictionaries for frames, designations and stance. The results are published as a static website in `docs/` and as open CSV tables in `data/`.
+**🌐 Site do estudo: [oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis](https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/)**. Inclui gráficos interativos, um explorador de passagens, as conclusões, a metodologia e a forma de citar. O site está em português e em inglês: o botão **PT / EN** na barra de navegação muda a língua.
+
+> **English summary.** A computational text analysis of how the U.S. Congress discussed Cuba from 1789 to 2026, drawing on the four series of congressional debates. About 2.45 billion words were read and 52,576 passages about Cuba were found. Each passage is a window of 141 words around each mention, annotated with explicit regular-expression dictionaries for frames, designations and stance. The results are published as a bilingual (Portuguese/English) website in `docs/` and as open CSV tables in `data/`. **English version of the site:** [oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/?lang=en](https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/?lang=en)
 
 | | |
 |---|---|
@@ -13,7 +15,7 @@ Este repositório guarda os dados, as tabelas e o site do estudo sobre a forma c
 | Menções a Cuba, Cuban(s) ou Havana | 169 703 |
 | Passagens (janelas de ±70 palavras) | 53 251 no total; 52 576 sem índices; 50 747 analisáveis (classe `ok`) |
 | Épocas de análise | 12 |
-| Língua do corpus | inglês · Língua da documentação e do site: português |
+| Língua do corpus | inglês · Site: português e inglês · Documentação: português |
 
 ## Segundo estudo: data centers no parlamento (1957–2026)
 
@@ -26,13 +28,14 @@ O mesmo repositório guarda também o estudo **[Data centers no parlamento: Cong
 
 ```
 .
-├── docs/                      site estático (pronto para GitHub Pages)
+├── docs/                      site estático, publicado no GitHub Pages
 │   ├── index.html             ensaio de dados: gráficos, explorador, metodologia, citação
 │   ├── data/
 │   │   ├── analysis.json      resultados agregados (atenção, enquadramentos, keyness, partidos…)
 │   │   ├── extra.json         bandeira-gráfico, macro-temas, coocorrência, dicionários
 │   │   ├── explorer.json      amostra de 2 662 passagens com texto e ligação à fonte
-│   │   └── text.js            textos do site
+│   │   ├── text.js            textos do site (português)
+│   │   └── i18n.en.js         tradução inglesa do site (textos fixos, rótulos e notas)
 │   ├── img/                   recortes das páginas originais citadas na secção «Vozes»
 │   └── data-centers/          segundo estudo: site, gráficos e CSV sobre data centers no parlamento
 ├── data/
@@ -90,7 +93,9 @@ python3 -m http.server -d docs      # abrir http://localhost:8000
 python3 scripts/export_tables.py
 ```
 
-**Publicar o site:** em *Settings → Pages*, escolha a branch `main` e a pasta `/docs`.
+**Site publicado:** https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/. O GitHub Pages publica a pasta `/docs` do ramo `main`, e cada alteração em `docs/` fica online um ou dois minutos depois do push.
+
+**Língua do site:** o site escolhe a língua pelo navegador (português para quem tem o navegador em português, inglês para os restantes) e guarda a escolha feita no botão **PT / EN**. Para abrir já numa língua, junte `?lang=en` ou `?lang=pt` ao endereço, por exemplo https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/?lang=en. As traduções estão em `docs/data/i18n.en.js`. Os textos em português continuam no HTML e em `text.js`. Ao mudar um texto em português, atualize também a tradução.
 
 ## Estado da disponibilização
 

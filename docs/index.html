@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuba no Congresso</title>
+<title data-i="0">Cuba no Congresso</title>
 <meta name="claude:search" content="Ensaio de dados de humanidades digitais sobre como o Congresso dos Estados Unidos falou de Cuba entre 1789 e 2026, a partir dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record. Tem a bandeira cubana como gráfico, gráficos de atenção, temas, nomes, alvos, registo e partidos, um explorador de passagens ligadas às fontes, conclusões, metodologia replicável e formas de citar. Aspeto de relatório: fundo cinzento claro, grelha fina, números grandes e acento vermelho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,38 +52,42 @@ nav.secs{display:flex;gap:4px;padding:8px max(4vw,16px);background:var(--bg);bor
 nav.secs a{flex:none;text-decoration:none;padding:10px 10px;border-radius:2px}
 nav.secs a:hover,nav.secs a:focus-visible{background:var(--card);outline:none}
 @media(min-width:900px){nav.secs{position:sticky;top:0;z-index:5}}
+.langs{display:inline-flex;flex:none;align-self:center;border:1px solid var(--ink);border-radius:2px;margin-right:10px}
+.langs button{font:600 13px/1 "Inter Tight",sans-serif;letter-spacing:.06em;min-height:40px;min-width:44px;padding:0 10px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header class="band hero" id="inicio">
  <div class="wrap">
-  <p class="lab"><i></i>Cuba no Congresso dos EUA</p>
+  <p class="lab" data-i="1"><i></i>Cuba no Congresso dos EUA</p>
   <div class="htop">
    <div>
-    <h1>De «the island of Cuba» a «the Castro regime»: como o Congresso dos EUA nomeou Cuba</h1>
+    <h1 data-i="2">De «the island of Cuba» a «the Castro regime»: como o Congresso dos EUA nomeou Cuba</h1>
     <p class="lede" id="heroLede"></p>
    </div>
    <div class="num yrs">1789–<br>2026</div>
   </div>
-  <svg id="flag" role="img" aria-label="Bandeira de Cuba desenhada como gráfico: cada coluna é um período de 3,4 anos entre 1789 e 2026; nas faixas azuis, os pontos grandes marcam as formas de nomear Cuba mais usadas; o triângulo tem um ponto vermelho por cada 100 passagens."></svg>
+  <svg id="flag" role="img" aria-label="Bandeira de Cuba desenhada como gráfico: cada coluna é um período de 3,4 anos entre 1789 e 2026; nas faixas azuis, os pontos grandes marcam as formas de nomear Cuba mais usadas; o triângulo tem um ponto vermelho por cada 100 passagens." data-ia="0"></svg>
   <div class="marks">
-   <div><span class="mk">1</span><span><b>«the island of Cuba»</b><span class="sm" id="mk1"></span></span></div>
-   <div><span class="mk">2</span><span><b>«the Castro regime» + «the Cuban regime»</b><span class="sm" id="mk2"></span></span></div>
-   <div><span class="mk">3</span><span><b>«the Cuban people»</b><span class="sm" id="mk3"></span></span></div>
+   <div><span class="mk">1</span><span><b data-i="3">«the island of Cuba»</b><span class="sm" id="mk1"></span></span></div>
+   <div><span class="mk">2</span><span><b data-i="4">«the Castro regime» + «the Cuban regime»</b><span class="sm" id="mk2"></span></span></div>
+   <div><span class="mk">3</span><span><b data-i="5">«the Cuban people»</b><span class="sm" id="mk3"></span></span></div>
   </div>
   <div class="key">
-   <span><i style="width:12px;height:12px;background:var(--acc)"></i>1 ponto do triângulo = 100 passagens</span>
-   <span><i style="width:12px;height:12px;background:var(--navy)"></i><i style="width:5px;height:5px;background:var(--grey)"></i>faixas azuis: ponto grande = forma de nomear muito usada nesse período (escala própria por faixa)</span>
-   <span>Passe o cursor sobre uma coluna para ver os valores</span>
+   <span data-i="6"><i style="width:12px;height:12px;background:var(--acc)"></i>1 ponto do triângulo = 100 passagens</span>
+   <span data-i="7"><i style="width:12px;height:12px;background:var(--navy)"></i><i style="width:5px;height:5px;background:var(--grey)"></i>faixas azuis: ponto grande = forma de nomear muito usada nesse período (escala própria por faixa)</span>
+   <span data-i="8">Passe o cursor sobre uma coluna para ver os valores</span>
   </div>
   <div class="hfig">
-   <div><div class="num big" id="fPass">—</div><p>passagens sobre Cuba em 237 anos de debate</p></div>
-   <div><div class="num" id="fMen">—</div><p>menções a Cuba, Cuban(s) ou Havana</p></div>
-   <div><div class="num" id="fWords">—</div><p>mil milhões de palavras lidas</p></div>
+   <div><div class="num big" id="fPass">—</div><p data-i="9">passagens sobre Cuba em 237 anos de debate</p></div>
+   <div><div class="num" id="fMen">—</div><p data-i="10">menções a Cuba, Cuban(s) ou Havana</p></div>
+   <div><div class="num" id="fWords">—</div><p data-i="11">mil milhões de palavras lidas</p></div>
    <div><div class="num" style="color:var(--acc)" id="fPeak">—</div><p id="fPeakL">menções por milhão de palavras em 1903, o pico</p></div>
   </div>
  </div>
 </header>
-<nav class="secs scroll" aria-label="Secções">
- <a href="#fontes">Fontes</a><a href="#atencao">Atenção</a><a href="#temas">Temas</a><a href="#nomes">Nomes</a><a href="#alvos">Alvos</a><a href="#registo">Registo</a><a href="#epocas">Épocas</a><a href="#partidos">Partidos</a><a href="#vozes">Vozes</a><a href="#explorar">Explorar</a><a href="#conclusoes">Conclusões</a><a href="#metodologia">Metodologia</a><a href="#citar">Como citar</a>
+<nav class="secs scroll" aria-label="Secções" data-ia="1">
+ <span class="langs" role="group" aria-label="Língua / Language"><button type="button" data-lang="pt" lang="pt" aria-pressed="true" title="Português">PT</button><button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button></span>
+ <a href="#fontes" data-i="12">Fontes</a><a href="#atencao" data-i="13">Atenção</a><a href="#temas" data-i="14">Temas</a><a href="#nomes" data-i="15">Nomes</a><a href="#alvos" data-i="16">Alvos</a><a href="#registo" data-i="17">Registo</a><a href="#epocas" data-i="18">Épocas</a><a href="#partidos" data-i="19">Partidos</a><a href="#vozes" data-i="20">Vozes</a><a href="#explorar" data-i="21">Explorar</a><a href="#conclusoes" data-i="22">Conclusões</a><a href="#metodologia" data-i="23">Metodologia</a><a href="#citar" data-i="24">Como citar</a>
 </nav>
 
 <style>
@@ -102,12 +106,12 @@ nav.secs a:hover,nav.secs a:focus-visible{background:var(--card);outline:none}
 </style>
 <section class="band" id="fontes">
  <div class="wrap grid">
-  <p class="lab"><i></i>Fontes</p>
-  <h2>Quatro séries, quatro maneiras de transcrever o Congresso</h2>
+  <p class="lab" data-i="25"><i></i>Fontes</p>
+  <h2 data-i="26">Quatro séries, quatro maneiras de transcrever o Congresso</h2>
   <div class="two"><p class="lede" id="fontesTxt"></p><p class="lede" id="fontesTxt2"></p></div>
   <div class="gantt" id="gantt"></div>
   <div class="axis" id="gaxis"></div>
-  <p class="sm">Barra: anos cobertos por cada série. Número: passagens sobre Cuba encontradas. A vermelho, a parte do Record lida no govinfo (2017–2026).</p>
+  <p class="sm" data-i="27">Barra: anos cobertos por cada série. Número: passagens sobre Cuba encontradas. A vermelho, a parte do Record lida no govinfo (2017–2026).</p>
  </div>
 </section>
 
@@ -132,17 +136,17 @@ h3.sub{margin-top:clamp(44px,5vw,72px)}
 </style>
 <section class="band" id="atencao">
  <div class="wrap grid">
-  <p class="lab"><i></i>Atenção</p>
-  <h2>A maior atenção a Cuba foi em 1898–1903, não na crise dos mísseis</h2>
-  <p class="lede">Menções a Cuba por milhão de palavras debatidas no Congresso, ano a ano. Normalizar pelo volume de debate permite comparar 1800, quando o Congresso registava poucas páginas por dia, com 2020.</p>
+  <p class="lab" data-i="28"><i></i>Atenção</p>
+  <h2 data-i="29">A maior atenção a Cuba foi em 1898–1903, não na crise dos mísseis</h2>
+  <p class="lede" data-i="30">Menções a Cuba por milhão de palavras debatidas no Congresso, ano a ano. Normalizar pelo volume de debate permite comparar 1800, quando o Congresso registava poucas páginas por dia, com 2020.</p>
   <div class="bigs">
-   <div><div class="num" style="color:var(--acc)" id="b1903">—</div><p>em 1903: tratado de reciprocidade do açúcar, a seguir à ocupação e à Emenda Platt</p></div>
-   <div><div class="num" id="b1963">—</div><p>em 1963: o ano a seguir à crise dos mísseis. A sessão de 1962 fechou a 13 de outubro, antes da crise</p></div>
+   <div><div class="num" style="color:var(--acc)" id="b1903">—</div><p data-i="31">em 1903: tratado de reciprocidade do açúcar, a seguir à ocupação e à Emenda Platt</p></div>
+   <div><div class="num" id="b1963">—</div><p data-i="32">em 1963: o ano a seguir à crise dos mísseis. A sessão de 1962 fechou a 13 de outubro, antes da crise</p></div>
   </div>
-  <svg id="step" class="chart" role="img" aria-label="Linha em degraus: menções a Cuba por milhão de palavras, por ano, de 1789 a 2026, com seis picos numerados"></svg>
+  <svg id="step" class="chart" role="img" aria-label="Linha em degraus: menções a Cuba por milhão de palavras, por ano, de 1789 a 2026, com seis picos numerados" data-ia="2"></svg>
   <div class="peaks" id="peaks"></div>
-  <h3 class="sub">Cada quadrado é um ano</h3>
-  <p>A mesma série numa grelha: uma linha por década, uma coluna por ano. Lê-se como um calendário. As faixas escuras mostram os períodos de atenção sustentada, como 1895–1903 e 1959–1964, e os anos isolados, como 1825 e 1859.</p>
+  <h3 class="sub" data-i="33">Cada quadrado é um ano</h3>
+  <p data-i="34">A mesma série numa grelha: uma linha por década, uma coluna por ano. Lê-se como um calendário. As faixas escuras mostram os períodos de atenção sustentada, como 1895–1903 e 1959–1964, e os anos isolados, como 1825 e 1859.</p>
   <div class="years" id="years"></div>
   <div class="scale" id="yscale"></div>
  </div>
@@ -174,29 +178,29 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 </style>
 <section class="band" id="temas">
  <div class="wrap grid">
-  <p class="lab"><i></i>Temas</p>
-  <h2>Primeiro território, depois açúcar, depois Guerra Fria</h2>
-  <p class="lede">Cada passagem recebe um tema dominante: o grupo de vocabulário com mais ocorrências na janela de 141 palavras. Cada anel é um tema e a volta completa é 100% das passagens do período.</p>
+  <p class="lab" data-i="35"><i></i>Temas</p>
+  <h2 data-i="36">Primeiro território, depois açúcar, depois Guerra Fria</h2>
+  <p class="lede" data-i="37">Cada passagem recebe um tema dominante: o grupo de vocabulário com mais ocorrências na janela de 141 palavras. Cada anel é um tema e a volta completa é 100% das passagens do período.</p>
   <div class="arcs" id="arcs"></div>
   <div class="leg7" id="leg7"></div>
-  <h3 class="sub">A subida e a queda de dezasseis enquadramentos</h3>
+  <h3 class="sub" data-i="38">A subida e a queda de dezasseis enquadramentos</h3>
   <p id="moldTxt"></p>
-  <p class="sm">Posição de cada enquadramento no ranking de cada época, pela percentagem de passagens em que aparece. Toque num nome para o destacar.</p>
-  <svg id="bump" class="chart" role="img" aria-label="Gráfico de rankings: posição de dezasseis enquadramentos em doze épocas"></svg>
-  <h3 class="sub">Que temas aparecem juntos</h3>
+  <p class="sm" data-i="39">Posição de cada enquadramento no ranking de cada época, pela percentagem de passagens em que aparece. Toque num nome para o destacar.</p>
+  <svg id="bump" class="chart" role="img" aria-label="Gráfico de rankings: posição de dezasseis enquadramentos em doze épocas" data-ia="3"></svg>
+  <h3 class="sub" data-i="40">Que temas aparecem juntos</h3>
   <div class="netw">
    <div>
-    <div class="chips" id="netChips" role="group" aria-label="Escolher período"></div>
-    <svg id="net" class="chart" role="img" aria-label="Rede de coocorrência: enquadramentos ligados quando aparecem na mesma passagem"></svg>
+    <div class="chips" id="netChips" role="group" aria-label="Escolher período" data-ia="4"></div>
+    <svg id="net" class="chart" role="img" aria-label="Rede de coocorrência: enquadramentos ligados quando aparecem na mesma passagem" data-ia="5"></svg>
    </div>
    <div>
-    <p>Dois enquadramentos ficam ligados quando aparecem na mesma passagem. A espessura da linha é a percentagem de passagens do período que têm os dois, e o tamanho do ponto é a percentagem que tem cada um.</p>
+    <p data-i="41">Dois enquadramentos ficam ligados quando aparecem na mesma passagem. A espessura da linha é a percentagem de passagens do período que têm os dois, e o tamanho do ponto é a percentagem que tem cada um.</p>
     <p id="netTxt"></p>
-    <p class="sm">Só se mostram as ligações presentes em pelo menos 2% das passagens. Toque num ponto para ver as suas ligações.</p>
+    <p class="sm" data-i="42">Só se mostram as ligações presentes em pelo menos 2% das passagens. Toque num ponto para ver as suas ligações.</p>
    </div>
   </div>
-  <h3 class="sub">Os dezasseis enquadramentos, quinquénio a quinquénio</h3>
-  <p class="sm">Percentagem de passagens com o vocabulário de cada enquadramento. A linha vermelha começa em 1959.</p>
+  <h3 class="sub" data-i="43">Os dezasseis enquadramentos, quinquénio a quinquénio</h3>
+  <p class="sm" data-i="44">Percentagem de passagens com o vocabulário de cada enquadramento. A linha vermelha começa em 1959.</p>
   <div class="mult" id="mult"></div>
  </div>
 </section>
@@ -221,17 +225,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 </style>
 <section class="band" id="nomes">
  <div class="wrap grid">
-  <p class="lab"><i></i>Nomes</p>
-  <h2>Cuba deixou de ser «a ilha» e passou a ser «o regime» e «o povo»</h2>
+  <p class="lab" data-i="45"><i></i>Nomes</p>
+  <h2 data-i="46">Cuba deixou de ser «a ilha» e passou a ser «o regime» e «o povo»</h2>
   <p class="lede" id="nomesTxt"></p>
-  <p class="sm" style="margin-top:22px">Ocorrências de cada expressão por 100 passagens. Em cada quadrado de 100 pontos, os pontos cheios são as ocorrências.</p>
+  <p class="sm" style="margin-top:22px" data-i="47">Ocorrências de cada expressão por 100 passagens. Em cada quadrado de 100 pontos, os pontos cheios são as ocorrências.</p>
   <div class="drows" id="drows"></div>
-  <h3 class="sub">Dezasseis formas de nomear, doze épocas</h3>
-  <p class="sm">Área do círculo proporcional às ocorrências por 100 passagens. A vermelho, a época em que cada expressão foi mais usada.</p>
-  <div class="scroll"><svg id="bub" class="chart" role="img" aria-label="Matriz de círculos: dezasseis designações de Cuba em doze épocas"></svg></div>
-  <h3 class="sub">A palavra antes de «Cuba» e a palavra depois de «Cuban»</h3>
+  <h3 class="sub" data-i="48">Dezasseis formas de nomear, doze épocas</h3>
+  <p class="sm" data-i="49">Área do círculo proporcional às ocorrências por 100 passagens. A vermelho, a época em que cada expressão foi mais usada.</p>
+  <div class="scroll"><svg id="bub" class="chart" role="img" aria-label="Matriz de círculos: dezasseis designações de Cuba em doze épocas" data-ia="6"></svg></div>
+  <h3 class="sub" data-i="50">A palavra antes de «Cuba» e a palavra depois de «Cuban»</h3>
   <p id="nomesTxt2"></p>
-  <div class="chips" id="eraChips1" role="group" aria-label="Escolher época"></div>
+  <div class="chips" id="eraChips1" role="group" aria-label="Escolher época" data-ia="7"></div>
   <div class="lists">
    <div><div style="font-weight:600">… Cuba</div><ul class="wl" id="preList"></ul></div>
    <div><div style="font-weight:600">Cuban …</div><ul class="wl" id="postList"></ul></div>
@@ -249,20 +253,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 </style>
 <section class="band" id="alvos">
  <div class="wrap grid">
-  <p class="lab"><i></i>Alvos</p>
-  <h2>A condenação mudou de alvo: de Espanha para o governo cubano</h2>
+  <p class="lab" data-i="51"><i></i>Alvos</p>
+  <h2 data-i="52">A condenação mudou de alvo: de Espanha para o governo cubano</h2>
   <div class="slopew">
    <div>
     <div class="num"><span id="sl0">—</span><s> → </s><span style="color:var(--acc)" id="sl1">—</span></div>
-    <p>frases de condenação do governo cubano por 100 passagens, de 1895–1902 a 1991–2013.</p>
+    <p data-i="53">frases de condenação do governo cubano por 100 passagens, de 1895–1902 a 1991–2013.</p>
     <p class="lede" id="alvosTxt"></p>
    </div>
-   <svg id="slope" class="chart" role="img" aria-label="Gráfico de declive: quatro medidas de atitude entre 1895–1902 e 1991–2013"></svg>
+   <svg id="slope" class="chart" role="img" aria-label="Gráfico de declive: quatro medidas de atitude entre 1895–1902 e 1991–2013" data-ia="8"></svg>
   </div>
-  <h3 class="sub">As quatro medidas em todas as épocas</h3>
+  <h3 class="sub" data-i="54">As quatro medidas em todas as épocas</h3>
   <p id="alvosTxt2"></p>
-  <svg id="stance" class="chart" role="img" aria-label="Linhas: hostilidade e simpatia por época"></svg>
-  <p class="sm">Frases, por 100 passagens, que juntam palavras de hostilidade (tyranny, brutal, oppression…) ou de simpatia (brave, suffering, freedom…) ao alvo indicado. O vocabulário de tutela conta-se sozinho.</p>
+  <svg id="stance" class="chart" role="img" aria-label="Linhas: hostilidade e simpatia por época" data-ia="9"></svg>
+  <p class="sm" data-i="55">Frases, por 100 passagens, que juntam palavras de hostilidade (tyranny, brutal, oppression…) ou de simpatia (brave, suffering, freedom…) ao alvo indicado. O vocabulário de tutela conta-se sozinho.</p>
  </div>
 </section>
 
@@ -271,12 +275,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 </style>
 <section class="band" id="registo">
  <div class="wrap grid">
-  <p class="lab"><i></i>Registo</p>
-  <h2>Falar de Cuba é falar de «nós», de liberdade e, depois de 1959, de «regime»</h2>
+  <p class="lab" data-i="56"><i></i>Registo</p>
+  <h2 data-i="57">Falar de Cuba é falar de «nós», de liberdade e, depois de 1959, de «regime»</h2>
   <p class="lede" id="regTxt"></p>
-  <div class="chips" id="eraChips4" role="group" aria-label="Escolher época"></div>
-  <svg id="reg" class="chart" role="img" aria-label="Pirulitos divergentes: quantas vezes cada traço de registo é mais ou menos frequente nas passagens sobre Cuba do que no debate comum da mesma época"></svg>
-  <p class="sm">Rácio entre a frequência por 1 000 palavras nas passagens sobre Cuba e numa amostra aleatória de debate da mesma época e série, em escala logarítmica. À direita de ×1, mais frequente quando se fala de Cuba. A vermelho, os traços pelo menos duas vezes mais frequentes.</p>
+  <div class="chips" id="eraChips4" role="group" aria-label="Escolher época" data-ia="10"></div>
+  <svg id="reg" class="chart" role="img" aria-label="Pirulitos divergentes: quantas vezes cada traço de registo é mais ou menos frequente nas passagens sobre Cuba do que no debate comum da mesma época" data-ia="11"></svg>
+  <p class="sm" data-i="58">Rácio entre a frequência por 1 000 palavras nas passagens sobre Cuba e numa amostra aleatória de debate da mesma época e série, em escala logarítmica. À direita de ×1, mais frequente quando se fala de Cuba. A vermelho, os traços pelo menos duas vezes mais frequentes.</p>
  </div>
 </section>
 
@@ -300,14 +304,14 @@ blockquote footer{font-size:13px;color:var(--mid);margin-top:6px}
 </style>
 <section class="band" id="epocas">
  <div class="wrap grid">
-  <p class="lab"><i></i>Épocas</p>
-  <h2>Doze épocas, doze vocabulários</h2>
+  <p class="lab" data-i="59"><i></i>Épocas</p>
+  <h2 data-i="60">Doze épocas, doze vocabulários</h2>
   <p class="lede" id="epTxt"></p>
-  <h3 class="sub" style="margin-top:36px">O rio lexical</h3>
-  <p class="sm">As sete palavras que mais distinguem cada época das outras onze (log-likelihood), por ordem cronológica, da esquerda para a direita e de cima para baixo. O tamanho da letra segue a força da diferença dentro de cada época.</p>
+  <h3 class="sub" style="margin-top:36px" data-i="61">O rio lexical</h3>
+  <p class="sm" data-i="62">As sete palavras que mais distinguem cada época das outras onze (log-likelihood), por ordem cronológica, da esquerda para a direita e de cima para baixo. O tamanho da letra segue a força da diferença dentro de cada época.</p>
   <div class="river" id="river" lang="en"></div>
-  <h3 class="sub">Uma época de cada vez</h3>
-  <div class="chips" id="eraChips2" role="group" aria-label="Escolher época"></div>
+  <h3 class="sub" data-i="63">Uma época de cada vez</h3>
+  <div class="chips" id="eraChips2" role="group" aria-label="Escolher época" data-ia="12"></div>
   <div id="eraPanel"></div>
  </div>
 </section>
@@ -329,19 +333,19 @@ blockquote footer{font-size:13px;color:var(--mid);margin-top:6px}
 </style>
 <section class="band" id="partidos">
  <div class="wrap grid">
-  <p class="lab"><i></i>Partidos</p>
-  <h2>Em 2014–2016, os republicanos dizem «regime» e os democratas «governo»</h2>
+  <p class="lab" data-i="64"><i></i>Partidos</p>
+  <h2 data-i="65">Em 2014–2016, os republicanos dizem «regime» e os democratas «governo»</h2>
   <p class="lede" id="partTxt"></p>
-  <div class="pbig"><div class="num" style="color:var(--acc)" id="pR">—</div><div class="num" id="pD">—</div><p>vezes «the Castro regime» por 100 passagens em 2014–2016: <b style="color:var(--acc)">republicanos</b> e <b>democratas</b>.</p></div>
-  <div class="chips" id="pdMode" role="group" aria-label="Escolher medida"></div>
-  <div class="chips" id="eraChips3" role="group" aria-label="Escolher época" style="margin-top:0"></div>
-  <svg id="pd" class="chart" role="img" aria-label="Halteres: republicanos e democratas por designação ou enquadramento"></svg>
-  <h3 class="sub">Quem fala de Cuba, por época</h3>
+  <div class="pbig"><div class="num" style="color:var(--acc)" id="pR">—</div><div class="num" id="pD">—</div><p data-i="66">vezes «the Castro regime» por 100 passagens em 2014–2016: <b style="color:var(--acc)">republicanos</b> e <b>democratas</b>.</p></div>
+  <div class="chips" id="pdMode" role="group" aria-label="Escolher medida" data-ia="13"></div>
+  <div class="chips" id="eraChips3" role="group" aria-label="Escolher época" style="margin-top:0" data-ia="14"></div>
+  <svg id="pd" class="chart" role="img" aria-label="Halteres: republicanos e democratas por designação ou enquadramento" data-ia="15"></svg>
+  <h3 class="sub" data-i="67">Quem fala de Cuba, por época</h3>
   <p id="partTxt2"></p>
   <div class="leg" id="partLeg"></div>
   <div id="partBars"></div>
   <div class="p69">
-   <svg id="dots69" viewBox="0 0 170 170" role="img" aria-label="100 pontos: 69 democratas"></svg>
+   <svg id="dots69" viewBox="0 0 170 170" role="img" aria-label="100 pontos: 69 democratas" data-ia="16"></svg>
    <div class="num" id="n69">—</div>
    <p id="t69"></p>
   </div>
@@ -358,14 +362,14 @@ blockquote footer{font-size:13px;color:var(--mid);margin-top:6px}
 </style>
 <section class="band" id="vozes">
  <div class="wrap grid">
-  <p class="lab"><i></i>Vozes</p>
-  <h2>Quatro frases, quatro épocas</h2>
-  <p class="lede">Quatro passagens do corpus, verificadas nas páginas originais. A imagem é o recorte da página com a frase citada.</p>
+  <p class="lab" data-i="68"><i></i>Vozes</p>
+  <h2 data-i="69">Quatro frases, quatro épocas</h2>
+  <p class="lede" data-i="70">Quatro passagens do corpus, verificadas nas páginas originais. A imagem é o recorte da página com a frase citada.</p>
   <div class="qs">
-   <article><div class="num" style="color:var(--acc)">1848</div><img src="img/q1848.jpg" alt="Recorte do Appendix to the Congressional Globe, 1848, p. 599, com a frase citada" width="900" height="342"><blockquote>«…I am ready, for one, to declare that my step will be forward, and that the cape of Yucatan and the island of Cuba must be ours.»</blockquote><p class="sm">Jefferson Davis (Mississippi), Senado, debate sobre a ocupação temporária do Yucatán. <i>Appendix to the Congressional Globe</i>, 30.º Congresso, 1.ª sessão, p. 599. <a href="https://archive.org/details/sim_united-states-congress-congressional-globe_december-7-1847-july-26-1848_18_appendix">Ver no Internet Archive</a></p></article>
-   <article><div class="num">1859</div><img src="img/q1859.jpg" alt="Recorte do Congressional Globe, 1859, p. 1327, com a frase citada" width="900" height="335"><blockquote>«…to facilitate the acquisition of the Island of Cuba, by negotiation.»</blockquote><p class="sm">Senado, projeto de lei que punha 30 milhões de dólares à disposição do Presidente para negociar a compra. <i>Congressional Globe</i>, 35.º Congresso, 2.ª sessão, p. 1327. <a href="https://archive.org/details/sim_united-states-congress-congressional-globe_1859-02-26_49_83">Ver no Internet Archive</a></p></article>
-   <article><div class="num">2021</div><img src="img/q2021.jpg" alt="Recorte do Congressional Record de 12 de julho de 2021 com a frase citada" width="900" height="280"><blockquote>«It is not the embargo. It is not the United States. It is the regime that doesn’t allow it.»</blockquote><p class="sm">Marco Rubio (R, Florida), Senado, 12 de julho de 2021, no dia seguinte aos protestos de 11 de julho em Cuba. <i>Congressional Record</i>, S4820. <a href="https://www.govinfo.gov/content/pkg/CREC-2021-07-12/html/CREC-2021-07-12-pt1-PgS4820.htm">Ver no govinfo</a></p></article>
-   <article><div class="num" style="color:var(--acc)">2026</div><img src="img/q2026.jpg" alt="Recorte do Congressional Record de 28 de abril de 2026 com a frase citada" width="900" height="280"><blockquote>«My argument is that, under the terms of the resolution, we are already engaged in hostilities with Cuba…»</blockquote><p class="sm">Tim Kaine (D, Virgínia), Senado, 28 de abril de 2026, ao apresentar uma resolução de poderes de guerra. <i>Congressional Record</i>, S2066. <a href="https://www.govinfo.gov/content/pkg/CREC-2026-04-28/html/CREC-2026-04-28-pt1-PgS2066-2.htm">Ver no govinfo</a></p></article>
+   <article><div class="num" style="color:var(--acc)">1848</div><img src="img/q1848.jpg" alt="Recorte do Appendix to the Congressional Globe, 1848, p. 599, com a frase citada" width="900" height="342" data-ia="17"><blockquote>«…I am ready, for one, to declare that my step will be forward, and that the cape of Yucatan and the island of Cuba must be ours.»</blockquote><p class="sm" data-i="71">Jefferson Davis (Mississippi), Senado, debate sobre a ocupação temporária do Yucatán. <i>Appendix to the Congressional Globe</i>, 30.º Congresso, 1.ª sessão, p. 599. <a href="https://archive.org/details/sim_united-states-congress-congressional-globe_december-7-1847-july-26-1848_18_appendix">Ver no Internet Archive</a></p></article>
+   <article><div class="num">1859</div><img src="img/q1859.jpg" alt="Recorte do Congressional Globe, 1859, p. 1327, com a frase citada" width="900" height="335" data-ia="18"><blockquote>«…to facilitate the acquisition of the Island of Cuba, by negotiation.»</blockquote><p class="sm" data-i="72">Senado, projeto de lei que punha 30 milhões de dólares à disposição do Presidente para negociar a compra. <i>Congressional Globe</i>, 35.º Congresso, 2.ª sessão, p. 1327. <a href="https://archive.org/details/sim_united-states-congress-congressional-globe_1859-02-26_49_83">Ver no Internet Archive</a></p></article>
+   <article><div class="num">2021</div><img src="img/q2021.jpg" alt="Recorte do Congressional Record de 12 de julho de 2021 com a frase citada" width="900" height="280" data-ia="19"><blockquote>«It is not the embargo. It is not the United States. It is the regime that doesn’t allow it.»</blockquote><p class="sm" data-i="73">Marco Rubio (R, Florida), Senado, 12 de julho de 2021, no dia seguinte aos protestos de 11 de julho em Cuba. <i>Congressional Record</i>, S4820. <a href="https://www.govinfo.gov/content/pkg/CREC-2021-07-12/html/CREC-2021-07-12-pt1-PgS4820.htm">Ver no govinfo</a></p></article>
+   <article><div class="num" style="color:var(--acc)">2026</div><img src="img/q2026.jpg" alt="Recorte do Congressional Record de 28 de abril de 2026 com a frase citada" width="900" height="280" data-ia="20"><blockquote>«My argument is that, under the terms of the resolution, we are already engaged in hostilities with Cuba…»</blockquote><p class="sm" data-i="74">Tim Kaine (D, Virgínia), Senado, 28 de abril de 2026, ao apresentar uma resolução de poderes de guerra. <i>Congressional Record</i>, S2066. <a href="https://www.govinfo.gov/content/pkg/CREC-2026-04-28/html/CREC-2026-04-28-pt1-PgS2066-2.htm">Ver no govinfo</a></p></article>
   </div>
  </div>
 </section>
@@ -386,19 +390,19 @@ blockquote footer{font-size:13px;color:var(--mid);margin-top:6px}
 </style>
 <section class="band" id="explorar">
  <div class="wrap">
-  <p class="lab"><i></i>Explorar</p>
-  <h2>Explorar as passagens</h2>
+  <p class="lab" data-i="75"><i></i>Explorar</p>
+  <h2 data-i="76">Explorar as passagens</h2>
   <p class="lede" id="arqTxt"></p>
   <div class="filters">
-   <label>Pesquisar<input id="q" type="search" placeholder="ex.: annex, sugar, regime"></label>
-   <label>Época<select id="fEra"></select></label>
-   <label>Série<select id="fSer"><option value="">Todas</option><option value="annals">Annals of Congress</option><option value="register">Register of Debates</option><option value="globe">Congressional Globe</option><option value="record">Congressional Record</option></select></label>
-   <label>Partido<select id="fPar"><option value="">Todos</option></select></label>
-   <label>Enquadramento<select id="fFr"><option value="">Todos</option></select></label>
+   <label><span data-i="77">Pesquisar</span><input id="q" type="search" placeholder="ex.: annex, sugar, regime" data-ia="21"></label>
+   <label><span data-i="78">Época</span><select id="fEra"></select></label>
+   <label><span data-i="79">Série</span><select id="fSer"><option value="" data-i="80">Todas</option><option value="annals" data-i="81">Annals of Congress</option><option value="register" data-i="82">Register of Debates</option><option value="globe" data-i="83">Congressional Globe</option><option value="record" data-i="84">Congressional Record</option></select></label>
+   <label><span data-i="85">Partido</span><select id="fPar"><option value="" data-i="86">Todos</option></select></label>
+   <label><span data-i="87">Enquadramento</span><select id="fFr"><option value="" data-i="88">Todos</option></select></label>
   </div>
   <p class="sm" id="count" aria-live="polite">A carregar passagens…</p>
   <div class="res" id="res"></div>
-  <button class="more" id="more" hidden>Mostrar mais</button>
+  <button class="more" id="more" hidden data-i="89">Mostrar mais</button>
  </div>
 </section>
 
@@ -419,28 +423,28 @@ blockquote footer{font-size:13px;color:var(--mid);margin-top:6px}
 </style>
 <section class="band" id="conclusoes">
  <div class="wrap grid">
-  <p class="lab"><i></i>Conclusões</p>
-  <h2>O que 237 anos de debate mostram</h2>
-  <p class="lede">Oito conclusões, cada uma com o número que a sustenta. Os números vêm das tabelas deste estudo; as interpretações procuram não dizer mais do que os dicionários medem, que é a presença de vocabulário e não a posição de cada orador.</p>
+  <p class="lab" data-i="90"><i></i>Conclusões</p>
+  <h2 data-i="91">O que 237 anos de debate mostram</h2>
+  <p class="lede" data-i="92">Oito conclusões, cada uma com o número que a sustenta. Os números vêm das tabelas deste estudo; as interpretações procuram não dizer mais do que os dicionários medem, que é a presença de vocabulário e não a posição de cada orador.</p>
   <div class="concl">
-   <article><div class="fig"><div class="num r">709</div><p>menções por milhão de palavras em 1903, dez vezes a média de 69. Em 1963 foram 493.</p></div><div class="txt"><h3><span class="mk">1</span>Cuba nunca saiu da agenda, mas o pico foi o da conquista, não o da crise nuclear</h3><p>Entre 1789 e 2026 não há uma década sem menções a Cuba, mas a atenção concentra-se em poucos anos. O máximo relativo está em 1898–1903: a guerra com Espanha, a ocupação militar, a Emenda Platt e o tratado de reciprocidade comercial de 1903. Nesses seis anos o Congresso tinha de decidir sobre Cuba: declarar guerra, financiar a ocupação, impor condições à constituição cubana e fixar tarifas.</p><p>A crise dos mísseis de outubro de 1962 aparece menos do que se esperaria porque o Congresso tinha encerrado a sessão a 13 de outubro, antes de a crise se tornar pública. O pico da década chega em 1963. A atenção parlamentar segue os momentos em que havia matéria legislativa sobre Cuba, mais do que os momentos de maior perigo militar.</p></div></article>
-   <article><div class="fig"><div class="num">27 <span style="color:var(--grey);font-weight:300">→</span> 1</div><p>«the island of Cuba» por 100 passagens, de 1895–1902 a 2017–2026.</p></div><div class="txt"><h3><span class="mk">2</span>Cuba passou de lugar a ator político</h3><p>Durante um século Cuba é sobretudo um lugar: «the island of Cuba» aparece 25 vezes por 100 passagens em 1789–1822 e 27 em 1895–1902. Em 1848–1861 a palavra que mais vezes antecede «Cuba» é «acquire» (adquirir), e 31% das passagens têm vocabulário de anexação e aquisição. A ilha é território: algo que se compra, se anexa ou se impede que outra potência tome.</p><p>Depois de 1959 o vocabulário passa a nomear atores: o governo, o regime, o povo, os exilados. «the island of Cuba» cai para 1 a 2 por 100 passagens. Em 2014–2016 «the Castro regime» aparece 42 vezes por 100 passagens; em 2017–2026, sem Fidel nem Raúl Castro no poder, a forma que mais cresce é «the Cuban regime» (21 por 100).</p></div></article>
-   <article><div class="fig"><div class="num">8,3 <span style="color:var(--grey);font-weight:300">→</span> 8,6</div><p>frases de simpatia pelo povo cubano por 100 passagens, em 1895–1902 e em 1991–2013. Em 2017–2026: 10,1.</p></div><div class="txt"><h3><span class="mk">3</span>A separação entre povo e governo é a figura retórica mais estável</h3><p>A simpatia pelo povo cubano tem o mesmo nível na guerra de 1895–1898 e no pós-Guerra Fria. O que muda é o adversário. A linguagem hostil dirigida a Espanha cai de 6,2 para 0,2 frases por 100 passagens; a dirigida ao governo cubano sobe de 0,1 para 19,3.</p><p>O esquema é o mesmo nas duas épocas: há um povo que sofre e merece simpatia e um governo que oprime. Em 1898 o governo opressor era o colonial espanhol; depois de 1959, o revolucionário. «the Cuban people» passa de 22 para 49 ocorrências por 100 passagens. A expressão funciona como o par necessário de «regime»: permite condenar o governo sem condenar os cubanos.</p></div></article>
-   <article><div class="fig"><div class="num r">64%</div><p>das passagens de 1934–1958 têm vocabulário de comércio, açúcar e tarifas.</p></div><div class="txt"><h3><span class="mk">4</span>O tema mais duradouro foi o económico</h3><p>Comércio, açúcar e tarifas aparecem em 25% a 64% das passagens de todas as épocas, das primeiras discussões sobre o comércio com as Antilhas espanholas às sanções do século XXI. Entre 1903 e 1958, 60% das passagens têm o açúcar como tema dominante. As palavras que mais distinguem 1934–1958 são «sugar», «tons», «percent», «production» e «quota».</p><p>A relação entre a Emenda Platt e a revolução foi, no Congresso, sobretudo uma relação tarifária: discutiam-se quotas de importação, preços e interesses dos produtores de açúcar de beterraba e de cana dos EUA. Quando o tema económico regressa depois de 1959, regressa como embargo e sanções.</p></div></article>
-   <article><div class="fig"><div class="num">62% <span style="color:var(--grey);font-weight:300">→</span> 46%</div><p>passagens com comunismo e Guerra Fria em 1963–1990; com direitos humanos e democracia em 1991–2013.</p></div><div class="txt"><h3><span class="mk">5</span>Depois de 1959, Cuba foi primeiro ameaça e depois problema de direitos humanos</h3><p>Em 1963–1990 o comunismo e a Guerra Fria estão em 62% das passagens, e as palavras típicas da época são «soviet», «nicaragua», «angola» e «sandinistas»: Cuba é discutida como peça de um conflito global. Depois de 1991, sem a União Soviética, o enquadramento mais frequente passa a ser direitos humanos e democracia (46% em 1991–2013).</p><p>Há também enquadramentos que entram e não voltam a sair. Segurança e terrorismo ficam entre 18% e 25% das passagens desde 1959, e «state sponsor of terrorism» sobe de 1 para 6 ocorrências por 100 passagens. A migração e o exílio chegam a 26% das passagens em 2017–2026, o valor mais alto da série.</p></div></article>
-   <article><div class="fig"><div class="num">18 <span style="color:var(--grey);font-weight:300">→</span> 14</div><p>frases com vocabulário de tutela por 100 passagens: máximo em 1895–1902; ainda 14 em 2014–2026.</p></div><div class="txt"><h3><span class="mk">6</span>A linguagem de tutela nunca desapareceu</h3><p>O vocabulário de tutela («capable of self-government», «stable government», «guidance», «protect») atinge o máximo em 1895–1902, quando o Congresso discutia se os cubanos estavam preparados para governar-se. Esse vocabulário baixa depois da Emenda Platt, mas nunca abaixo de 9 frases por 100 passagens, e volta a 14 em 2014–2026.</p><p>Muda o conteúdo da tutela: em 1900 era a capacidade de autogoverno; depois de 1991 são eleições livres, a libertação de presos políticos e a transição para a democracia como condições para levantar sanções. Em ambos os casos, o Congresso fala de Cuba nos termos daquilo que os cubanos deviam ter ou ser.</p></div></article>
-   <article><div class="fig"><div class="num r">×6,8</div><p>vocabulário de humanidade e civilização em 1895–1902, face ao debate comum da mesma época.</p></div><div class="txt"><h3><span class="mk">7</span>O registo de Cuba é coletivo e moral</h3><p>Comparadas com uma amostra aleatória de debate do mesmo tempo, as passagens sobre Cuba usam duas a três vezes mais «we», «our» e «us» entre 1823 e 1902. Cuba é discutida como uma questão nacional, do «nós». Em 1895–1902 o vocabulário de humanidade e civilização é 6,8 vezes mais frequente e o de liberdade 5,1 vezes. Em 1991–2013 e 2017–2026 a liberdade volta a 5,9 e 6,2 vezes.</p><p>Há duas exceções. Em 1934–1958 o que distingue as passagens sobre Cuba é o dinheiro (10 vezes mais «sugar», «trade» e «dollars»), e depois de 1959 é «regime», 30 a 38 vezes mais frequente do que no resto do debate depois de 1991. Falar de Cuba é quase sempre falar da missão dos EUA, exceto quando é falar de preços.</p></div></article>
-   <article><div class="fig"><div class="num r">69%</div><p>das passagens com partido identificado em 1848–1861 são de democratas, que tinham 50% dos lugares.</p></div><div class="txt"><h3><span class="mk">8</span>Os partidos mudaram de papel e hoje distinguem-se sobretudo pelas palavras</h3><p>Em 1848–1861 os democratas falam de Cuba muito acima do seu peso no Congresso, o que é coerente com a anexação de Cuba como projeto do Partido Democrata e do Sul esclavagista. Depois de 1963 são os republicanos que falam acima da sua quota: 50% das passagens com só 40% dos lugares em 1963–1990, e 56% com 51% em 2017–2026.</p><p>Em 2014–2016, durante a normalização de Obama, as diferenças estão no vocabulário. Os republicanos dizem «the Castro regime» 57 vezes por 100 passagens e os democratas 30; os democratas dizem «the Cuban Government» 26 vezes e os republicanos 11. Os democratas falam mais de normalização (34% contra 20%) e os republicanos mais de direitos humanos (52% contra 32%). Escolher entre «regime» e «governo» é já tomar posição sobre a legitimidade de quem governa Cuba.</p></div></article>
+   <article><div class="fig"><div class="num r">709</div><p data-i="93">menções por milhão de palavras em 1903, dez vezes a média de 69. Em 1963 foram 493.</p></div><div class="txt"><h3 data-i="94"><span class="mk">1</span>Cuba nunca saiu da agenda, mas o pico foi o da conquista, não o da crise nuclear</h3><p data-i="95">Entre 1789 e 2026 não há uma década sem menções a Cuba, mas a atenção concentra-se em poucos anos. O máximo relativo está em 1898–1903: a guerra com Espanha, a ocupação militar, a Emenda Platt e o tratado de reciprocidade comercial de 1903. Nesses seis anos o Congresso tinha de decidir sobre Cuba: declarar guerra, financiar a ocupação, impor condições à constituição cubana e fixar tarifas.</p><p data-i="96">A crise dos mísseis de outubro de 1962 aparece menos do que se esperaria porque o Congresso tinha encerrado a sessão a 13 de outubro, antes de a crise se tornar pública. O pico da década chega em 1963. A atenção parlamentar segue os momentos em que havia matéria legislativa sobre Cuba, mais do que os momentos de maior perigo militar.</p></div></article>
+   <article><div class="fig"><div class="num">27 <span style="color:var(--grey);font-weight:300">→</span> 1</div><p data-i="97">«the island of Cuba» por 100 passagens, de 1895–1902 a 2017–2026.</p></div><div class="txt"><h3 data-i="98"><span class="mk">2</span>Cuba passou de lugar a ator político</h3><p data-i="99">Durante um século Cuba é sobretudo um lugar: «the island of Cuba» aparece 25 vezes por 100 passagens em 1789–1822 e 27 em 1895–1902. Em 1848–1861 a palavra que mais vezes antecede «Cuba» é «acquire» (adquirir), e 31% das passagens têm vocabulário de anexação e aquisição. A ilha é território: algo que se compra, se anexa ou se impede que outra potência tome.</p><p data-i="100">Depois de 1959 o vocabulário passa a nomear atores: o governo, o regime, o povo, os exilados. «the island of Cuba» cai para 1 a 2 por 100 passagens. Em 2014–2016 «the Castro regime» aparece 42 vezes por 100 passagens; em 2017–2026, sem Fidel nem Raúl Castro no poder, a forma que mais cresce é «the Cuban regime» (21 por 100).</p></div></article>
+   <article><div class="fig"><div class="num" data-i="101">8,3 <span style="color:var(--grey);font-weight:300">→</span> 8,6</div><p data-i="102">frases de simpatia pelo povo cubano por 100 passagens, em 1895–1902 e em 1991–2013. Em 2017–2026: 10,1.</p></div><div class="txt"><h3 data-i="103"><span class="mk">3</span>A separação entre povo e governo é a figura retórica mais estável</h3><p data-i="104">A simpatia pelo povo cubano tem o mesmo nível na guerra de 1895–1898 e no pós-Guerra Fria. O que muda é o adversário. A linguagem hostil dirigida a Espanha cai de 6,2 para 0,2 frases por 100 passagens; a dirigida ao governo cubano sobe de 0,1 para 19,3.</p><p data-i="105">O esquema é o mesmo nas duas épocas: há um povo que sofre e merece simpatia e um governo que oprime. Em 1898 o governo opressor era o colonial espanhol; depois de 1959, o revolucionário. «the Cuban people» passa de 22 para 49 ocorrências por 100 passagens. A expressão funciona como o par necessário de «regime»: permite condenar o governo sem condenar os cubanos.</p></div></article>
+   <article><div class="fig"><div class="num r">64%</div><p data-i="106">das passagens de 1934–1958 têm vocabulário de comércio, açúcar e tarifas.</p></div><div class="txt"><h3 data-i="107"><span class="mk">4</span>O tema mais duradouro foi o económico</h3><p data-i="108">Comércio, açúcar e tarifas aparecem em 25% a 64% das passagens de todas as épocas, das primeiras discussões sobre o comércio com as Antilhas espanholas às sanções do século XXI. Entre 1903 e 1958, 60% das passagens têm o açúcar como tema dominante. As palavras que mais distinguem 1934–1958 são «sugar», «tons», «percent», «production» e «quota».</p><p data-i="109">A relação entre a Emenda Platt e a revolução foi, no Congresso, sobretudo uma relação tarifária: discutiam-se quotas de importação, preços e interesses dos produtores de açúcar de beterraba e de cana dos EUA. Quando o tema económico regressa depois de 1959, regressa como embargo e sanções.</p></div></article>
+   <article><div class="fig"><div class="num">62% <span style="color:var(--grey);font-weight:300">→</span> 46%</div><p data-i="110">passagens com comunismo e Guerra Fria em 1963–1990; com direitos humanos e democracia em 1991–2013.</p></div><div class="txt"><h3 data-i="111"><span class="mk">5</span>Depois de 1959, Cuba foi primeiro ameaça e depois problema de direitos humanos</h3><p data-i="112">Em 1963–1990 o comunismo e a Guerra Fria estão em 62% das passagens, e as palavras típicas da época são «soviet», «nicaragua», «angola» e «sandinistas»: Cuba é discutida como peça de um conflito global. Depois de 1991, sem a União Soviética, o enquadramento mais frequente passa a ser direitos humanos e democracia (46% em 1991–2013).</p><p data-i="113">Há também enquadramentos que entram e não voltam a sair. Segurança e terrorismo ficam entre 18% e 25% das passagens desde 1959, e «state sponsor of terrorism» sobe de 1 para 6 ocorrências por 100 passagens. A migração e o exílio chegam a 26% das passagens em 2017–2026, o valor mais alto da série.</p></div></article>
+   <article><div class="fig"><div class="num">18 <span style="color:var(--grey);font-weight:300">→</span> 14</div><p data-i="114">frases com vocabulário de tutela por 100 passagens: máximo em 1895–1902; ainda 14 em 2014–2026.</p></div><div class="txt"><h3 data-i="115"><span class="mk">6</span>A linguagem de tutela nunca desapareceu</h3><p data-i="116">O vocabulário de tutela («capable of self-government», «stable government», «guidance», «protect») atinge o máximo em 1895–1902, quando o Congresso discutia se os cubanos estavam preparados para governar-se. Esse vocabulário baixa depois da Emenda Platt, mas nunca abaixo de 9 frases por 100 passagens, e volta a 14 em 2014–2026.</p><p data-i="117">Muda o conteúdo da tutela: em 1900 era a capacidade de autogoverno; depois de 1991 são eleições livres, a libertação de presos políticos e a transição para a democracia como condições para levantar sanções. Em ambos os casos, o Congresso fala de Cuba nos termos daquilo que os cubanos deviam ter ou ser.</p></div></article>
+   <article><div class="fig"><div class="num r" data-i="118">×6,8</div><p data-i="119">vocabulário de humanidade e civilização em 1895–1902, face ao debate comum da mesma época.</p></div><div class="txt"><h3 data-i="120"><span class="mk">7</span>O registo de Cuba é coletivo e moral</h3><p data-i="121">Comparadas com uma amostra aleatória de debate do mesmo tempo, as passagens sobre Cuba usam duas a três vezes mais «we», «our» e «us» entre 1823 e 1902. Cuba é discutida como uma questão nacional, do «nós». Em 1895–1902 o vocabulário de humanidade e civilização é 6,8 vezes mais frequente e o de liberdade 5,1 vezes. Em 1991–2013 e 2017–2026 a liberdade volta a 5,9 e 6,2 vezes.</p><p data-i="122">Há duas exceções. Em 1934–1958 o que distingue as passagens sobre Cuba é o dinheiro (10 vezes mais «sugar», «trade» e «dollars»), e depois de 1959 é «regime», 30 a 38 vezes mais frequente do que no resto do debate depois de 1991. Falar de Cuba é quase sempre falar da missão dos EUA, exceto quando é falar de preços.</p></div></article>
+   <article><div class="fig"><div class="num r">69%</div><p data-i="123">das passagens com partido identificado em 1848–1861 são de democratas, que tinham 50% dos lugares.</p></div><div class="txt"><h3 data-i="124"><span class="mk">8</span>Os partidos mudaram de papel e hoje distinguem-se sobretudo pelas palavras</h3><p data-i="125">Em 1848–1861 os democratas falam de Cuba muito acima do seu peso no Congresso, o que é coerente com a anexação de Cuba como projeto do Partido Democrata e do Sul esclavagista. Depois de 1963 são os republicanos que falam acima da sua quota: 50% das passagens com só 40% dos lugares em 1963–1990, e 56% com 51% em 2017–2026.</p><p data-i="126">Em 2014–2016, durante a normalização de Obama, as diferenças estão no vocabulário. Os republicanos dizem «the Castro regime» 57 vezes por 100 passagens e os democratas 30; os democratas dizem «the Cuban Government» 26 vezes e os republicanos 11. Os democratas falam mais de normalização (34% contra 20%) e os republicanos mais de direitos humanos (52% contra 32%). Escolher entre «regime» e «governo» é já tomar posição sobre a legitimidade de quem governa Cuba.</p></div></article>
   </div>
-  <h3 class="sub">Em síntese</h3>
-  <p class="lede">A forma como o Congresso falou de Cuba combina continuidades longas com ruturas bem datadas. Continuam a proximidade geográfica (o vocabulário geoestratégico, do Golfo às «ninety miles», está em 4% a 18% das passagens de todas as épocas), o tema económico e uma retórica de libertação acompanhada de tutela. Mudam a identidade do adversário (Espanha e depois o governo revolucionário), o objeto económico (açúcar e depois sanções) e o lugar de Cuba no mundo (fronteira do império espanhol, mercado protegido, posto avançado soviético, caso de direitos humanos).</p>
-  <h3 class="sub">O que estes dados não dizem</h3>
+  <h3 class="sub" data-i="127">Em síntese</h3>
+  <p class="lede" data-i="128">A forma como o Congresso falou de Cuba combina continuidades longas com ruturas bem datadas. Continuam a proximidade geográfica (o vocabulário geoestratégico, do Golfo às «ninety miles», está em 4% a 18% das passagens de todas as épocas), o tema económico e uma retórica de libertação acompanhada de tutela. Mudam a identidade do adversário (Espanha e depois o governo revolucionário), o objeto económico (açúcar e depois sanções) e o lugar de Cuba no mundo (fronteira do império espanhol, mercado protegido, posto avançado soviético, caso de direitos humanos).</p>
+  <h3 class="sub" data-i="129">O que estes dados não dizem</h3>
   <div class="caveat">
-   <div><h4>Presença não é posição</h4><p>Os dicionários contam palavras. «Lift the embargo» e «keep the embargo» somam ambos para embargo e sanções. As conclusões sobre atitudes descansam em coocorrências na mesma frase, sem leitura de negação nem de ironia.</p></div>
-   <div><h4>O Congresso não é o Estado</h4><p>O debate parlamentar regista o que se disse em plenário, não as decisões do Executivo nem as negociações diplomáticas. Uma década de pouca atenção no Congresso pode ser uma década de muita atividade noutras instituições.</p></div>
-   <div><h4>As fontes não são homogéneas</h4><p>Até 1873 os debates foram resumidos por jornalistas e editores, e o OCR dos microfilmes perde menções. As comparações entre o século XIX e o século XX comparam também formas de transcrever.</p></div>
+   <div><h4 data-i="130">Presença não é posição</h4><p data-i="131">Os dicionários contam palavras. «Lift the embargo» e «keep the embargo» somam ambos para embargo e sanções. As conclusões sobre atitudes descansam em coocorrências na mesma frase, sem leitura de negação nem de ironia.</p></div>
+   <div><h4 data-i="132">O Congresso não é o Estado</h4><p data-i="133">O debate parlamentar regista o que se disse em plenário, não as decisões do Executivo nem as negociações diplomáticas. Uma década de pouca atenção no Congresso pode ser uma década de muita atividade noutras instituições.</p></div>
+   <div><h4 data-i="134">As fontes não são homogéneas</h4><p data-i="135">Até 1873 os debates foram resumidos por jornalistas e editores, e o OCR dos microfilmes perde menções. As comparações entre o século XIX e o século XX comparam também formas de transcrever.</p></div>
   </div>
-  <p class="sm" style="margin-top:22px">Próximos passos possíveis: medir a precisão dos dicionários com uma amostra anotada à mão, ler a negação nas frases de atitude e comparar o Congresso com a imprensa dos EUA e de Cuba no mesmo período.</p>
+  <p class="sm" style="margin-top:22px" data-i="136">Próximos passos possíveis: medir a precisão dos dicionários com uma amostra anotada à mão, ler a negação nas frases de atitude e comparar o Congresso com a imprensa dos EUA e de Cuba no mesmo período.</p>
  </div>
 </section>
 
@@ -474,122 +478,122 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 </style>
 <section class="band" id="metodologia">
  <div class="wrap grid">
-  <p class="lab"><i></i>Metodologia</p>
-  <h2>Como foi feito, passo a passo, para poder ser refeito</h2>
-  <p class="lede">O estudo segue o desenho da análise de discurso assistida por corpus: reúne todo o texto disponível dos debates, isola as passagens em que se fala de Cuba, anota-as com dicionários de vocabulário explícitos e compara-as entre épocas e com o debate comum do mesmo tempo. Todas as decisões estão abaixo, com o script que as executa, os parâmetros usados e o que cada passo produz.</p>
-  <svg id="pipe" class="chart" role="img" aria-label="Fluxo do projeto: das quatro fontes ao corpus de passagens, à análise e às saídas"></svg>
+  <p class="lab" data-i="137"><i></i>Metodologia</p>
+  <h2 data-i="138">Como foi feito, passo a passo, para poder ser refeito</h2>
+  <p class="lede" data-i="139">O estudo segue o desenho da análise de discurso assistida por corpus: reúne todo o texto disponível dos debates, isola as passagens em que se fala de Cuba, anota-as com dicionários de vocabulário explícitos e compara-as entre épocas e com o debate comum do mesmo tempo. Todas as decisões estão abaixo, com o script que as executa, os parâmetros usados e o que cada passo produz.</p>
+  <svg id="pipe" class="chart" role="img" aria-label="Fluxo do projeto: das quatro fontes ao corpus de passagens, à análise e às saídas" data-ia="22"></svg>
 
   <div class="steps">
-   <article><div><h3><span class="mk">1</span>Fontes e cobertura</h3><p class="scr">Ficheiros: <code>data/sources/</code>, <code>data/totals/</code></p></div><div>
-    <p>O Congresso dos EUA não teve sempre um registo oficial e literal dos debates. Os <i>Annals of Congress</i> (1789–1824) foram compilados entre 1834 e 1856 a partir de jornais; o <i>Register of Debates</i> (1824–1837) e o <i>Congressional Globe</i> (1833–1873) eram publicações privadas; só o <i>Congressional Record</i>, a partir de 1873, é oficial. Usou-se, para cada série, o texto digital mais completo e acessível em lote.</p>
-    <div class="scroll"><table class="stack" id="srcTable"><thead><tr><th>Série</th><th>Anos</th><th>Texto digital usado</th><th class="n">Palavras lidas</th><th class="n">Passagens</th></tr></thead><tbody></tbody></table></div>
-    <p class="sm" style="margin-top:12px">Não foram usadas a coleção <i>A Century of Lawmaking</i> da Biblioteca do Congresso (API intermitente, verificação anti-robô e pesquisa que só devolve metadados) nem a HathiTrust (pedidos automáticos recusados com HTTP 403).</p>
+   <article><div><h3 data-i="140"><span class="mk">1</span>Fontes e cobertura</h3><p class="scr" data-i="141">Ficheiros: <code>data/sources/</code>, <code>data/totals/</code></p></div><div>
+    <p data-i="142">O Congresso dos EUA não teve sempre um registo oficial e literal dos debates. Os <i>Annals of Congress</i> (1789–1824) foram compilados entre 1834 e 1856 a partir de jornais; o <i>Register of Debates</i> (1824–1837) e o <i>Congressional Globe</i> (1833–1873) eram publicações privadas; só o <i>Congressional Record</i>, a partir de 1873, é oficial. Usou-se, para cada série, o texto digital mais completo e acessível em lote.</p>
+    <div class="scroll"><table class="stack" id="srcTable"><thead><tr><th data-i="143">Série</th><th data-i="144">Anos</th><th data-i="145">Texto digital usado</th><th class="n" data-i="146">Palavras lidas</th><th class="n" data-i="147">Passagens</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm" style="margin-top:12px" data-i="148">Não foram usadas a coleção <i>A Century of Lawmaking</i> da Biblioteca do Congresso (API intermitente, verificação anti-robô e pesquisa que só devolve metadados) nem a HathiTrust (pedidos automáticos recusados com HTTP 403).</p>
    </div></article>
 
-   <article><div><h3><span class="mk">2</span>Descarga</h3><p class="scr">Scripts: <code>download_sources.sh</code>, <code>ia_list.py</code>, <code>ia_fetch.sh</code>, <code>pdl.sh</code>, <code>crec_fetch.py</code>, <code>zipfix.py</code></p></div><div>
+   <article><div><h3 data-i="149"><span class="mk">2</span>Descarga</h3><p class="scr" data-i="150">Scripts: <code>download_sources.sh</code>, <code>ia_list.py</code>, <code>ia_fetch.sh</code>, <code>pdl.sh</code>, <code>crec_fetch.py</code>, <code>zipfix.py</code></p></div><div>
     <ul>
-     <li><b>Internet Archive.</b> A lista de itens das três coleções de microfilme (<code>pub_united-states-congress-debates-and-proceedings</code>, <code>…-register-of-debates-in-congress</code>, <code>…-congressional-globe</code>) vem da API de pesquisa avançada. Para cada item descarrega-se <code>&lt;id&gt;_djvu.txt</code>, o texto OCR; se não existir com esse nome, procura-se nos metadados. São 8 pedidos em paralelo e até 4 tentativas por ficheiro. Juntaram-se 7 volumes do Globe digitalizados pela Google para 1870–1872.</li>
-     <li><b>Stanford.</b> <code>hein-bound.zip</code> (7,6 GB) é descarregado em 8 intervalos HTTP Range em paralelo e verificado pelo tamanho. O ZIP passa dos 4 GB sem cabeçalhos ZIP64 válidos; <code>zipfix.py</code> lê o diretório central, soma múltiplos de 2³² aos deslocamentos que deram a volta e descomprime cada membro em fluxo. De <code>hein-daily.zip</code> extraem-se à distância, com <code>remotezip</code>, só os ficheiros do 112.º ao 114.º Congresso.</li>
-     <li><b>govinfo.</b> A lista de números diários vem dos sitemaps anuais (2 109 pacotes). De cada ZIP lê-se o diretório central com dois pedidos Range e descarrega-se só o bloco contíguo da pasta <code>html/</code>, cerca de 0,6 MB em vez de 50 MB.</li>
-     <li><b>Voteview.</b> <code>HSall_members.csv</code> e <code>HSall_parties.csv</code>: todos os membros e partidos, por Congresso e câmara.</li>
+     <li data-i="151"><b>Internet Archive.</b> A lista de itens das três coleções de microfilme (<code>pub_united-states-congress-debates-and-proceedings</code>, <code>…-register-of-debates-in-congress</code>, <code>…-congressional-globe</code>) vem da API de pesquisa avançada. Para cada item descarrega-se <code>&lt;id&gt;_djvu.txt</code>, o texto OCR; se não existir com esse nome, procura-se nos metadados. São 8 pedidos em paralelo e até 4 tentativas por ficheiro. Juntaram-se 7 volumes do Globe digitalizados pela Google para 1870–1872.</li>
+     <li data-i="152"><b>Stanford.</b> <code>hein-bound.zip</code> (7,6 GB) é descarregado em 8 intervalos HTTP Range em paralelo e verificado pelo tamanho. O ZIP passa dos 4 GB sem cabeçalhos ZIP64 válidos; <code>zipfix.py</code> lê o diretório central, soma múltiplos de 2³² aos deslocamentos que deram a volta e descomprime cada membro em fluxo. De <code>hein-daily.zip</code> extraem-se à distância, com <code>remotezip</code>, só os ficheiros do 112.º ao 114.º Congresso.</li>
+     <li data-i="153"><b>govinfo.</b> A lista de números diários vem dos sitemaps anuais (2 109 pacotes). De cada ZIP lê-se o diretório central com dois pedidos Range e descarrega-se só o bloco contíguo da pasta <code>html/</code>, cerca de 0,6 MB em vez de 50 MB.</li>
+     <li data-i="154"><b>Voteview.</b> <code>HSall_members.csv</code> e <code>HSall_parties.csv</code>: todos os membros e partidos, por Congresso e câmara.</li>
     </ul>
-    <dl class="io"><dt>Saída</dt><dd><code>work/raw/</code>, cerca de 12 GB. Os identificadores exatos do que foi lido ficam em <code>data/sources/internet_archive_items.json</code> e <code>data/sources/govinfo_packages.txt</code>.</dd></dl>
+    <dl class="io"><dt data-i="155">Saída</dt><dd data-i="156"><code>work/raw/</code>, cerca de 12 GB. Os identificadores exatos do que foi lido ficam em <code>data/sources/internet_archive_items.json</code> e <code>data/sources/govinfo_packages.txt</code>.</dd></dl>
    </div></article>
 
-   <article><div><h3><span class="mk">3</span>Extração e limpeza do texto</h3><p class="scr">Scripts: <code>extract_hein.py</code>, <code>crec_extract.py</code>, <code>canonical.py</code>, <code>early_extract.py</code></p></div><div>
+   <article><div><h3 data-i="157"><span class="mk">3</span>Extração e limpeza do texto</h3><p class="scr" data-i="158">Scripts: <code>extract_hein.py</code>, <code>crec_extract.py</code>, <code>canonical.py</code>, <code>early_extract.py</code></p></div><div>
     <ul>
-     <li><b>Record 1873–2017.</b> Guardam-se os discursos (<code>speeches_NNN.txt</code>) com pelo menos uma menção, com data, câmara, orador e número de palavras (<code>descr_NNN.txt</code>) e partido e estado (<code>NNN_SpeakerMap.txt</code>). As palavras de todos os discursos, com ou sem Cuba, somam-se por ano e câmara para o denominador.</li>
-     <li><b>Record 2017–2026.</b> Cada granule divide-se em intervenções pelo padrão de abertura do Record (<code>Mr. NOME.</code>, <code>Ms. NOME of State.</code>, <code>The PRESIDING OFFICER.</code>). Nas <i>Extensions of Remarks</i> o orador vem do cabeçalho <code>HON. NOME of state</code>. O partido atribui-se pelo apelido sem acentos, câmara e Congresso no Voteview, e pelo estado quando está indicado. O <i>Daily Digest</i> fica de fora.</li>
-     <li><b>Annals, Register e Globe.</b> Excluem-se itens só com índices, a segunda série de microfilme do Register (cópia da primeira), dois duplicados do 18.º Congresso e quatro volumes dos Annals arquivados na coleção do Globe. As páginas separam-se por linhas vazias. Quando pelo menos 30% das linhas de uma página têm uma barra <code>|</code> perto do centro, sinal de que o OCR juntou as duas colunas numa linha, cada linha corta-se na posição mediana da barra (ou no espaço mais próximo) e lê-se a coluna esquerda antes da direita. Juntam-se as palavras partidas no fim de linha.</li>
-     <li><b>Datas nas séries antigas.</b> Vêm dos cabeçalhos diários (<code>MONDAY, DECEMBER 2, 1822.</code>, sem distinguir maiúsculas) e, na falta deles, dos títulos correntes das páginas (<code>JANUARY, 1823.</code>), limitados ao intervalo de datas do volume. Sem nada detetado fica o ano de início do volume.</li>
+     <li data-i="159"><b>Record 1873–2017.</b> Guardam-se os discursos (<code>speeches_NNN.txt</code>) com pelo menos uma menção, com data, câmara, orador e número de palavras (<code>descr_NNN.txt</code>) e partido e estado (<code>NNN_SpeakerMap.txt</code>). As palavras de todos os discursos, com ou sem Cuba, somam-se por ano e câmara para o denominador.</li>
+     <li data-i="160"><b>Record 2017–2026.</b> Cada granule divide-se em intervenções pelo padrão de abertura do Record (<code>Mr. NOME.</code>, <code>Ms. NOME of State.</code>, <code>The PRESIDING OFFICER.</code>). Nas <i>Extensions of Remarks</i> o orador vem do cabeçalho <code>HON. NOME of state</code>. O partido atribui-se pelo apelido sem acentos, câmara e Congresso no Voteview, e pelo estado quando está indicado. O <i>Daily Digest</i> fica de fora.</li>
+     <li data-i="161"><b>Annals, Register e Globe.</b> Excluem-se itens só com índices, a segunda série de microfilme do Register (cópia da primeira), dois duplicados do 18.º Congresso e quatro volumes dos Annals arquivados na coleção do Globe. As páginas separam-se por linhas vazias. Quando pelo menos 30% das linhas de uma página têm uma barra <code>|</code> perto do centro, sinal de que o OCR juntou as duas colunas numa linha, cada linha corta-se na posição mediana da barra (ou no espaço mais próximo) e lê-se a coluna esquerda antes da direita. Juntam-se as palavras partidas no fim de linha.</li>
+     <li data-i="162"><b>Datas nas séries antigas.</b> Vêm dos cabeçalhos diários (<code>MONDAY, DECEMBER 2, 1822.</code>, sem distinguir maiúsculas) e, na falta deles, dos títulos correntes das páginas (<code>JANUARY, 1823.</code>), limitados ao intervalo de datas do volume. Sem nada detetado fica o ano de início do volume.</li>
     </ul>
-    <dl class="io"><dt>Saída</dt><dd>Menções com contexto (900 caracteres para cada lado e 3 000 antes, só para identificar o orador) e totais de palavras por série e ano.</dd></dl>
+    <dl class="io"><dt data-i="163">Saída</dt><dd data-i="164">Menções com contexto (900 caracteres para cada lado e 3 000 antes, só para identificar o orador) e totais de palavras por série e ano.</dd></dl>
    </div></article>
 
-   <article><div><h3><span class="mk">4</span>Deteção de menções</h3><p class="scr">Ficheiro: <code>lexicon.py</code> (<code>CORE</code>), cópia em <code>data/lexicon/lexicon.csv</code></p></div><div>
-    <p>Uma expressão regular, sem distinguir maiúsculas, apanha Cuba, Cuban(s), Cubano(s), Havana, Habana e as confusões de OCR mais frequentes (Cnba, Cuha, Ilavana, Havaua). «Castro» não serve de gatilho, porque também é apelido de membros do Congresso.</p>
+   <article><div><h3 data-i="165"><span class="mk">4</span>Deteção de menções</h3><p class="scr" data-i="166">Ficheiro: <code>lexicon.py</code> (<code>CORE</code>), cópia em <code>data/lexicon/lexicon.csv</code></p></div><div>
+    <p data-i="167">Uma expressão regular, sem distinguir maiúsculas, apanha Cuba, Cuban(s), Cubano(s), Havana, Habana e as confusões de OCR mais frequentes (Cnba, Cuha, Ilavana, Havaua). «Castro» não serve de gatilho, porque também é apelido de membros do Congresso.</p>
     <pre id="re1">\b(Cuba|Cubas|Cuban|Cubans|Cubano|Cubanos|Cnba|Cuha|Cnban|Cuhan|Havana|Havanas|Havanna|Havannah|Havanah|Ilavana|Havaua|Habana)\b</pre>
-    <button class="copy" data-copy="re1">Copiar expressão</button>
+    <button class="copy" data-copy="re1" data-i="168">Copiar expressão</button>
    </div></article>
 
-   <article><div><h3><span class="mk">5</span>Passagens, falsos positivos e classes</h3><p class="scr">Script: <code>build_corpus.py</code></p></div><div>
+   <article><div><h3 data-i="169"><span class="mk">5</span>Passagens, falsos positivos e classes</h3><p class="scr" data-i="170">Script: <code>build_corpus.py</code></p></div><div>
     <ul>
-     <li><b>Janelas.</b> Para cada discurso, intervenção ou página, as menções unem-se em janelas de ±70 palavras (141 palavras com a menção). Janelas sobrepostas fundem-se numa só passagem.</li>
-     <li><b>Falsos positivos.</b> Excluem-se localidades homónimas dos EUA (<code>Cuba, N.Y.</code>, <code>Havana, Ill.</code>, <code>Cuba City</code>, <code>post office at Cuba</code>, <code>National Bank of Havana</code>…), incluindo a variante com ponto final do texto de Stanford. Uma passagem em que todas as menções são localidades é descartada.</li>
-     <li><b>Duplicados.</b> Entre digitalizações sobrepostas, uma passagem é duplicada se partilhar mais de 35% dos seus 4-gramas de palavras com outra do mesmo ano ou de um ano vizinho. As 5 353 passagens das séries antigas reduzem-se a 4 943.</li>
-     <li><b>Orador nas séries antigas.</b> O último <code>Mr. Nome</code> antes da menção compara-se com os membros desse Congresso no Voteview; o nome só é aceite quando todos os membros com esse apelido são do mesmo partido.</li>
+     <li data-i="171"><b>Janelas.</b> Para cada discurso, intervenção ou página, as menções unem-se em janelas de ±70 palavras (141 palavras com a menção). Janelas sobrepostas fundem-se numa só passagem.</li>
+     <li data-i="172"><b>Falsos positivos.</b> Excluem-se localidades homónimas dos EUA (<code>Cuba, N.Y.</code>, <code>Havana, Ill.</code>, <code>Cuba City</code>, <code>post office at Cuba</code>, <code>National Bank of Havana</code>…), incluindo a variante com ponto final do texto de Stanford. Uma passagem em que todas as menções são localidades é descartada.</li>
+     <li data-i="173"><b>Duplicados.</b> Entre digitalizações sobrepostas, uma passagem é duplicada se partilhar mais de 35% dos seus 4-gramas de palavras com outra do mesmo ano ou de um ano vizinho. As 5 353 passagens das séries antigas reduzem-se a 4 943.</li>
+     <li data-i="174"><b>Orador nas séries antigas.</b> O último <code>Mr. Nome</code> antes da menção compara-se com os membros desse Congresso no Voteview; o nome só é aceite quando todos os membros com esse apelido são do mesmo partido.</li>
     </ul>
-    <div class="scroll"><table class="stack" id="clsTable"><thead><tr><th>Classe</th><th>O que é</th><th class="n">Passagens</th><th>Atenção</th><th>Retórica</th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="stack" id="clsTable"><thead><tr><th data-i="175">Classe</th><th data-i="176">O que é</th><th class="n" data-i="177">Passagens</th><th data-i="178">Atenção</th><th data-i="179">Retórica</th></tr></thead><tbody></tbody></table></div>
    </div></article>
 
-   <article><div><h3><span class="mk">6</span>Anotação com dicionários</h3><p class="scr">Ficheiros: <code>lexicon.py</code>, <code>data/lexicon/lexicon.csv</code></p></div><div>
-    <p>Cada passagem é anotada com quatro famílias de dicionários, todos expressões regulares em inglês escritas para este estudo e aplicadas à janela de 141 palavras.</p>
+   <article><div><h3 data-i="180"><span class="mk">6</span>Anotação com dicionários</h3><p class="scr" data-i="181">Ficheiros: <code>lexicon.py</code>, <code>data/lexicon/lexicon.csv</code></p></div><div>
+    <p data-i="182">Cada passagem é anotada com quatro famílias de dicionários, todos expressões regulares em inglês escritas para este estudo e aplicadas à janela de 141 palavras.</p>
     <ul>
-     <li><b>16 enquadramentos</b> (geoestratégia, anexação, escravatura, comércio e açúcar, comunismo e Guerra Fria, direitos humanos…). Conta-se a presença de pelo menos uma expressão; uma passagem pode ter vários.</li>
-     <li><b>16 designações</b>: formas de nomear Cuba, o seu povo ou o seu governo, contadas por 100 passagens.</li>
-     <li><b>Atitude</b>: uma frase conta quando junta palavras hostis ou de simpatia a um alvo (Espanha, governo cubano ou povo cubano). O vocabulário de tutela conta-se sozinho.</li>
-     <li><b>7 macro-temas</b>, para os anéis: grupos de enquadramentos (território = anexação + geoestratégia + protetorado + Espanha + pirataria; Guerra Fria = comunismo + segurança; liberdade = independência + direitos humanos; embargo = sanções + migração + normalização). O tema dominante é o grupo com mais ocorrências; em empate ganha o que vem primeiro nesta ordem.</li>
+     <li data-i="183"><b>16 enquadramentos</b> (geoestratégia, anexação, escravatura, comércio e açúcar, comunismo e Guerra Fria, direitos humanos…). Conta-se a presença de pelo menos uma expressão; uma passagem pode ter vários.</li>
+     <li data-i="184"><b>16 designações</b>: formas de nomear Cuba, o seu povo ou o seu governo, contadas por 100 passagens.</li>
+     <li data-i="185"><b>Atitude</b>: uma frase conta quando junta palavras hostis ou de simpatia a um alvo (Espanha, governo cubano ou povo cubano). O vocabulário de tutela conta-se sozinho.</li>
+     <li data-i="186"><b>7 macro-temas</b>, para os anéis: grupos de enquadramentos (território = anexação + geoestratégia + protetorado + Espanha + pirataria; Guerra Fria = comunismo + segurança; liberdade = independência + direitos humanos; embargo = sanções + migração + normalização). O tema dominante é o grupo com mais ocorrências; em empate ganha o que vem primeiro nesta ordem.</li>
     </ul>
-    <details><summary>Enquadramentos: as 16 expressões regulares</summary><div class="scroll"><table class="dict" id="dictF"><thead><tr><th>Enquadramento</th><th>Expressão (entre \b…\b, sem distinguir maiúsculas)</th></tr></thead><tbody></tbody></table></div></details>
-    <details><summary>Designações: as 16 expressões regulares</summary><div class="scroll"><table class="dict" id="dictD"><thead><tr><th>Designação</th><th>Expressão</th></tr></thead><tbody></tbody></table></div></details>
-    <details><summary>Atitude: hostilidade, simpatia, tutela e alvos</summary><div class="scroll"><table class="dict" id="dictS"><thead><tr><th>Lista</th><th>Expressão</th></tr></thead><tbody></tbody></table></div></details>
+    <details><summary data-i="187">Enquadramentos: as 16 expressões regulares</summary><div class="scroll"><table class="dict" id="dictF"><thead><tr><th data-i="188">Enquadramento</th><th data-i="189">Expressão (entre \b…\b, sem distinguir maiúsculas)</th></tr></thead><tbody></tbody></table></div></details>
+    <details><summary data-i="190">Designações: as 16 expressões regulares</summary><div class="scroll"><table class="dict" id="dictD"><thead><tr><th data-i="191">Designação</th><th data-i="192">Expressão</th></tr></thead><tbody></tbody></table></div></details>
+    <details><summary data-i="193">Atitude: hostilidade, simpatia, tutela e alvos</summary><div class="scroll"><table class="dict" id="dictS"><thead><tr><th data-i="194">Lista</th><th data-i="195">Expressão</th></tr></thead><tbody></tbody></table></div></details>
    </div></article>
 
-   <article><div><h3><span class="mk">7</span>Amostra de comparação</h3><p class="scr">Script: <code>background.py</code> · ficheiros: <code>data/baseline/</code></p></div><div>
-    <p>Para saber se uma palavra é típica de Cuba ou apenas do Congresso daquele tempo, tirou-se uma amostra aleatória de janelas de 141 palavras do mesmo tipo de texto, das mesmas séries e anos: cerca de 1 800 por Congresso no Record de 1873–2017, 3 por número do Globe, 60 por volume dos Annals e do Register e 3,5% dos granules de 2017–2026. As sementes aleatórias são fixas, por isso a amostra é sempre a mesma.</p>
+   <article><div><h3 data-i="196"><span class="mk">7</span>Amostra de comparação</h3><p class="scr" data-i="197">Script: <code>background.py</code> · ficheiros: <code>data/baseline/</code></p></div><div>
+    <p data-i="198">Para saber se uma palavra é típica de Cuba ou apenas do Congresso daquele tempo, tirou-se uma amostra aleatória de janelas de 141 palavras do mesmo tipo de texto, das mesmas séries e anos: cerca de 1 800 por Congresso no Record de 1873–2017, 3 por número do Globe, 60 por volume dos Annals e do Register e 3,5% dos granules de 2017–2026. As sementes aleatórias são fixas, por isso a amostra é sempre a mesma.</p>
    </div></article>
 
-   <article><div><h3><span class="mk">8</span>Medidas e fórmulas</h3><p class="scr">Scripts: <code>analyze.py</code>, <code>site_extra.py</code></p></div><div>
+   <article><div><h3 data-i="199"><span class="mk">8</span>Medidas e fórmulas</h3><p class="scr" data-i="200">Scripts: <code>analyze.py</code>, <code>site_extra.py</code></p></div><div>
     <div class="formula">
-     <div><h4>Atenção</h4><p class="eq">menções no ano ÷ palavras debatidas no ano × 1 000 000</p><p>Por ano e por série, e também agregada. Nos anos de sobreposição (1833–1837 e 1873) as palavras das séries somam-se. Os índices não contam.</p></div>
-     <div><h4>Designações e atitude</h4><p class="eq">ocorrências na época ÷ passagens da época × 100</p><p>Só passagens da classe <code>ok</code>. Uma passagem pode somar várias ocorrências.</p></div>
-     <div><h4>Enquadramentos</h4><p class="eq">passagens com ≥ 1 expressão ÷ passagens × 100</p><p>Por época e por quinquénio. O ranking das épocas ordena estas percentagens.</p></div>
-     <div><h4>Keyness (Dunning, G²)</h4><p class="eq">G² = 2 Σ O · ln(O ÷ E)</p><p>O são as frequências observadas da palavra na época e no resto, E as esperadas se a palavra tivesse a mesma taxa nos dois. Só entram palavras com frequência Zipf ≥ 2,3 no <code>wordfreq</code> (ou ≥ 40 ocorrências no Record depois de 1950), o que retira quase todo o ruído do OCR.</p></div>
-     <div><h4>Registo</h4><p class="eq">(por 1 000 palavras nas passagens) ÷ (por 1 000 palavras na amostra)</p><p>Para pronomes, modais, «sir», liberdade, humanidade, regime, ameaça e dinheiro, na mesma época.</p></div>
-     <div><h4>Partidos</h4><p class="eq">% das passagens com partido  vs  % dos lugares</p><p>Lugares de cada partido na Câmara e no Senado, segundo o Voteview, ponderados pelos Congressos da época. Jacksonianos contam como democratas e anti-jacksonianos como whigs.</p></div>
-     <div><h4>Bandeira</h4><p class="eq">70 colunas × 3,4 anos; 526 pontos = passagens ÷ 100</p><p>Cada coluna junta as passagens do seu intervalo, alargado um ano de cada lado até ter pelo menos 40. Em cada faixa azul, o número de pontos acesos é o valor da coluna ÷ máximo da faixa × 7.</p></div>
-     <div><h4>Coocorrência</h4><p class="eq">passagens com A e B ÷ passagens do período × 100</p><p>Para cada par dos 16 enquadramentos, em 1789–1958 e 1959–2026.</p></div>
+     <div><h4 data-i="201">Atenção</h4><p class="eq" data-i="202">menções no ano ÷ palavras debatidas no ano × 1 000 000</p><p data-i="203">Por ano e por série, e também agregada. Nos anos de sobreposição (1833–1837 e 1873) as palavras das séries somam-se. Os índices não contam.</p></div>
+     <div><h4 data-i="204">Designações e atitude</h4><p class="eq" data-i="205">ocorrências na época ÷ passagens da época × 100</p><p data-i="206">Só passagens da classe <code>ok</code>. Uma passagem pode somar várias ocorrências.</p></div>
+     <div><h4 data-i="207">Enquadramentos</h4><p class="eq" data-i="208">passagens com ≥ 1 expressão ÷ passagens × 100</p><p data-i="209">Por época e por quinquénio. O ranking das épocas ordena estas percentagens.</p></div>
+     <div><h4 data-i="210">Keyness (Dunning, G²)</h4><p class="eq" data-i="211">G² = 2 Σ O · ln(O ÷ E)</p><p data-i="212">O são as frequências observadas da palavra na época e no resto, E as esperadas se a palavra tivesse a mesma taxa nos dois. Só entram palavras com frequência Zipf ≥ 2,3 no <code>wordfreq</code> (ou ≥ 40 ocorrências no Record depois de 1950), o que retira quase todo o ruído do OCR.</p></div>
+     <div><h4 data-i="213">Registo</h4><p class="eq" data-i="214">(por 1 000 palavras nas passagens) ÷ (por 1 000 palavras na amostra)</p><p data-i="215">Para pronomes, modais, «sir», liberdade, humanidade, regime, ameaça e dinheiro, na mesma época.</p></div>
+     <div><h4 data-i="216">Partidos</h4><p class="eq" data-i="217">% das passagens com partido  vs  % dos lugares</p><p data-i="218">Lugares de cada partido na Câmara e no Senado, segundo o Voteview, ponderados pelos Congressos da época. Jacksonianos contam como democratas e anti-jacksonianos como whigs.</p></div>
+     <div><h4 data-i="219">Bandeira</h4><p class="eq" data-i="220">70 colunas × 3,4 anos; 526 pontos = passagens ÷ 100</p><p data-i="221">Cada coluna junta as passagens do seu intervalo, alargado um ano de cada lado até ter pelo menos 40. Em cada faixa azul, o número de pontos acesos é o valor da coluna ÷ máximo da faixa × 7.</p></div>
+     <div><h4 data-i="222">Coocorrência</h4><p class="eq" data-i="223">passagens com A e B ÷ passagens do período × 100</p><p data-i="224">Para cada par dos 16 enquadramentos, em 1789–1958 e 1959–2026.</p></div>
     </div>
    </div></article>
 
-   <article><div><h3><span class="mk">9</span>Épocas</h3><p class="scr">Definidas em <code>analyze.py</code></p></div><div>
-    <p>A periodização segue marcos das relações entre os EUA e Cuba e serve para agregar. Todas as séries anuais e por quinquénio estão também em <code>data/processed/</code>, para quem quiser outra periodização.</p>
-    <div class="scroll"><table class="stack" id="eraTable"><thead><tr><th>Chave</th><th>Anos</th><th>Etiqueta</th><th class="n">Passagens</th></tr></thead><tbody></tbody></table></div>
+   <article><div><h3 data-i="225"><span class="mk">9</span>Épocas</h3><p class="scr" data-i="226">Definidas em <code>analyze.py</code></p></div><div>
+    <p data-i="227">A periodização segue marcos das relações entre os EUA e Cuba e serve para agregar. Todas as séries anuais e por quinquénio estão também em <code>data/processed/</code>, para quem quiser outra periodização.</p>
+    <div class="scroll"><table class="stack" id="eraTable"><thead><tr><th data-i="228">Chave</th><th data-i="229">Anos</th><th data-i="230">Etiqueta</th><th class="n" data-i="231">Passagens</th></tr></thead><tbody></tbody></table></div>
    </div></article>
 
-   <article><div><h3><span class="mk">10</span>Verificação</h3></div><div>
+   <article><div><h3 data-i="232"><span class="mk">10</span>Verificação</h3></div><div>
     <ul>
-     <li><b>Reprodução.</b> A partir de uma cópia limpa do repositório, sem <code>work/</code> nem histórico, <code>run_all.sh --from-data</code> volta a gerar <code>docs/data/analysis.json</code>, <code>explorer.json</code>, <code>text.js</code> e <code>extra.json</code> iguais byte a byte aos publicados.</li>
-     <li><b>Citações.</b> As quatro frases da secção Vozes foram confirmadas nas imagens das páginas (Internet Archive) e no texto e PDF oficiais do govinfo; os recortes mostram a linha exata.</li>
-     <li><b>Falsos positivos.</b> As regras de localidades foram escritas a partir da leitura das passagens com mais menções em cada época, até deixarem de aparecer localidades dos EUA nas 50 primeiras.</li>
-     <li><b>Contexto.</b> As datas que explicam picos e vales (por exemplo, o encerramento da sessão a 13 de outubro de 1962) foram verificadas em fontes externas.</li>
+     <li data-i="233"><b>Reprodução.</b> A partir de uma cópia limpa do repositório, sem <code>work/</code> nem histórico, <code>run_all.sh --from-data</code> volta a gerar <code>docs/data/analysis.json</code>, <code>explorer.json</code>, <code>text.js</code> e <code>extra.json</code> iguais byte a byte aos publicados.</li>
+     <li data-i="234"><b>Citações.</b> As quatro frases da secção Vozes foram confirmadas nas imagens das páginas (Internet Archive) e no texto e PDF oficiais do govinfo; os recortes mostram a linha exata.</li>
+     <li data-i="235"><b>Falsos positivos.</b> As regras de localidades foram escritas a partir da leitura das passagens com mais menções em cada época, até deixarem de aparecer localidades dos EUA nas 50 primeiras.</li>
+     <li data-i="236"><b>Contexto.</b> As datas que explicam picos e vales (por exemplo, o encerramento da sessão a 13 de outubro de 1962) foram verificadas em fontes externas.</li>
     </ul>
    </div></article>
 
-   <article><div><h3><span class="mk">11</span>Reproduzir</h3><p class="scr">Requisitos: Python 3.11 ou mais recente, <code>wordfreq==3.1.1</code>, <code>remotezip==0.12.6</code></p></div><div>
-    <p>Só a análise, a partir do pacote de dados versionado (cerca de 2 minutos):</p>
-    <pre id="cmd1">git clone https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis
+   <article><div><h3 data-i="237"><span class="mk">11</span>Reproduzir</h3><p class="scr" data-i="238">Requisitos: Python 3.11 ou mais recente, <code>wordfreq==3.1.1</code>, <code>remotezip==0.12.6</code></p></div><div>
+    <p data-i="239">Só a análise, a partir do pacote de dados versionado (cerca de 2 minutos):</p>
+    <pre id="cmd1" data-i="240">git clone https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis
 cd USA-Congress-Debates-Analysis
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 bash scripts/run_all.sh --from-data
 python3 -m http.server -d docs   # abrir http://localhost:8000</pre>
-    <button class="copy" data-copy="cmd1">Copiar comandos</button>
-    <p style="margin-top:18px">De raiz, voltando a descarregar as fontes (cerca de 12 GB; 30 a 60 minutos de recolha e cerca de 15 minutos de processamento em 2 CPUs):</p>
+    <button class="copy" data-copy="cmd1" data-i="241">Copiar comandos</button>
+    <p style="margin-top:18px" data-i="242">De raiz, voltando a descarregar as fontes (cerca de 12 GB; 30 a 60 minutos de recolha e cerca de 15 minutos de processamento em 2 CPUs):</p>
     <pre id="cmd2">bash scripts/download_sources.sh
 bash scripts/run_all.sh</pre>
-    <button class="copy" data-copy="cmd2">Copiar comandos</button>
-    <dl class="io"><dt>data/passages</dt><dd>as passagens com texto e anotações, uma época por ficheiro (<code>.jsonl.gz</code>), e um índice CSV sem texto</dd><dt>data/baseline</dt><dd>a amostra de comparação</dd><dt>data/processed</dt><dd><code>analysis.json</code> e uma tabela CSV por análise</dd><dt>data/lexicon</dt><dd>todas as expressões regulares</dd><dt>data/reference</dt><dd>membros e partidos do Voteview usados</dd><dt>docs/</dt><dd>este site e os seus dados</dd></dl>
+    <button class="copy" data-copy="cmd2" data-i="243">Copiar comandos</button>
+    <dl class="io"><dt data-i="244">data/passages</dt><dd data-i="245">as passagens com texto e anotações, uma época por ficheiro (<code>.jsonl.gz</code>), e um índice CSV sem texto</dd><dt data-i="246">data/baseline</dt><dd data-i="247">a amostra de comparação</dd><dt data-i="248">data/processed</dt><dd data-i="249"><code>analysis.json</code> e uma tabela CSV por análise</dd><dt data-i="250">data/lexicon</dt><dd data-i="251">todas as expressões regulares</dd><dt data-i="252">data/reference</dt><dd data-i="253">membros e partidos do Voteview usados</dd><dt data-i="254">docs/</dt><dd data-i="255">este site e os seus dados</dd></dl>
    </div></article>
 
-   <article><div><h3><span class="mk">12</span>Limites conhecidos</h3></div><div>
+   <article><div><h3 data-i="256"><span class="mk">12</span>Limites conhecidos</h3></div><div>
     <ul>
-     <li>O OCR dos microfilmes do século XIX perde menções e embaralha algumas linhas; a correção de colunas não é perfeita.</li>
-     <li>A data de algumas passagens antigas é a do início do volume: parte do debate de 1826 sobre a missão ao Panamá aparece em 1825.</li>
-     <li>A cobertura do Globe em 1866–1873 é parcial; a atenção nesses anos é estimada sobre o texto disponível.</li>
-     <li>O Record de 1873–2011 vem da edição encadernada e o de 2011–2026 da diária, que diferem ligeiramente no texto.</li>
-     <li>Só 31% das passagens de 1848–1861 têm orador com partido identificado; nas séries antigas, as quotas partidárias são indicativas.</li>
-     <li>Os dicionários medem presença de vocabulário, não posição política, e não leem negação nem ironia. Não foi medida a sua precisão com uma amostra anotada.</li>
+     <li data-i="257">O OCR dos microfilmes do século XIX perde menções e embaralha algumas linhas; a correção de colunas não é perfeita.</li>
+     <li data-i="258">A data de algumas passagens antigas é a do início do volume: parte do debate de 1826 sobre a missão ao Panamá aparece em 1825.</li>
+     <li data-i="259">A cobertura do Globe em 1866–1873 é parcial; a atenção nesses anos é estimada sobre o texto disponível.</li>
+     <li data-i="260">O Record de 1873–2011 vem da edição encadernada e o de 2011–2026 da diária, que diferem ligeiramente no texto.</li>
+     <li data-i="261">Só 31% das passagens de 1848–1861 têm orador com partido identificado; nas séries antigas, as quotas partidárias são indicativas.</li>
+     <li data-i="262">Os dicionários medem presença de vocabulário, não posição política, e não leem negação nem ironia. Não foi medida a sua precisão com uma amostra anotada.</li>
     </ul>
    </div></article>
   </div>
@@ -606,14 +610,14 @@ bash scripts/run_all.sh</pre>
 </style>
 <section class="band" id="citar">
  <div class="wrap grid">
-  <p class="lab"><i></i>Como citar</p>
-  <h2>Como citar este estudo, os dados e as fontes</h2>
-  <p class="lede">Se usar os resultados, os dados ou o código, cite o projeto. Se usar diretamente as fontes, cite-as também: o texto do Record de 1873–2017 tem licença ODC-By, que obriga a atribuição.</p>
+  <p class="lab" data-i="263"><i></i>Como citar</p>
+  <h2 data-i="264">Como citar este estudo, os dados e as fontes</h2>
+  <p class="lede" data-i="265">Se usar os resultados, os dados ou o código, cite o projeto. Se usar diretamente as fontes, cite-as também: o texto do Record de 1873–2017 tem licença ODC-By, que obriga a atribuição.</p>
   <div class="cites">
-   <div class="cite"><h4>APA 7</h4><p id="cAPA">Oliveira, J. P. (2026). <i>Cuba no Congresso dos EUA (1789–2026): Análise textual computacional dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record</i> (Versão 1.0.0) [Dados, código e site]. GitHub. https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis</p><button class="copy" data-copy="cAPA">Copiar</button></div>
-   <div class="cite"><h4>Chicago (autor-data)</h4><p id="cChi">Oliveira, João Pedro. 2026. <i>Cuba no Congresso dos EUA (1789–2026): Análise textual computacional dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record</i>. Versão 1.0.0. Dados, código e site. https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis.</p><button class="copy" data-copy="cChi">Copiar</button></div>
-   <div class="cite"><h4>NP 405-4</h4><p id="cNP">OLIVEIRA, João Pedro – <i>Cuba no Congresso dos EUA (1789–2026): análise textual computacional dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record</i> [Em linha]. Versão 1.0.0. [S.l.]: GitHub, 2026. [Consult. <span class="today"></span>]. Disponível em WWW: &lt;https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis&gt;.</p><button class="copy" data-copy="cNP">Copiar</button></div>
-   <div class="cite"><h4>BibTeX</h4><pre id="cBib">@misc{oliveira2026cuba,
+   <div class="cite"><h4 data-i="266">APA 7</h4><p id="cAPA" data-i="267">Oliveira, J. P. (2026). <i>Cuba no Congresso dos EUA (1789–2026): Análise textual computacional dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record</i> (Versão 1.0.0) [Dados, código e site]. GitHub. https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis</p><button class="copy" data-copy="cAPA" data-i="268">Copiar</button></div>
+   <div class="cite"><h4 data-i="269">Chicago (autor-data)</h4><p id="cChi" data-i="270">Oliveira, João Pedro. 2026. <i>Cuba no Congresso dos EUA (1789–2026): Análise textual computacional dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record</i>. Versão 1.0.0. Dados, código e site. https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis.</p><button class="copy" data-copy="cChi" data-i="271">Copiar</button></div>
+   <div class="cite"><h4 data-i="272">NP 405-4</h4><p id="cNP" data-i="273">OLIVEIRA, João Pedro – <i>Cuba no Congresso dos EUA (1789–2026): análise textual computacional dos Annals of Congress, Register of Debates, Congressional Globe e Congressional Record</i> [Em linha]. Versão 1.0.0. [S.l.]: GitHub, 2026. [Consult. <span class="today"></span>]. Disponível em WWW: &lt;https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis&gt;.</p><button class="copy" data-copy="cNP" data-i="274">Copiar</button></div>
+   <div class="cite"><h4 data-i="275">BibTeX</h4><pre id="cBib" data-i="276">@misc{oliveira2026cuba,
   author       = {Oliveira, João Pedro},
   title        = {Cuba no Congresso dos EUA (1789--2026): análise textual computacional dos
                   Annals of Congress, Register of Debates, Congressional Globe e Congressional Record},
@@ -622,16 +626,16 @@ bash scripts/run_all.sh</pre>
   howpublished = {Dados, código e site},
   publisher    = {GitHub},
   url          = {https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis}
-}</pre><button class="copy" data-copy="cBib">Copiar</button></div>
+}</pre><button class="copy" data-copy="cBib" data-i="277">Copiar</button></div>
   </div>
-  <h3 class="sub">Fontes a citar</h3>
+  <h3 class="sub" data-i="278">Fontes a citar</h3>
   <div class="cites">
-   <div class="cite"><h4>Record 1873–2017</h4><p id="cS1">Gentzkow, M., Shapiro, J. M., &amp; Taddy, M. (2018). <i>Congressional Record for the 43rd–114th Congresses: Parsed speeches and phrase counts</i> [Conjunto de dados]. Stanford Libraries. https://data.stanford.edu/congress_text</p><button class="copy" data-copy="cS1">Copiar</button></div>
-   <div class="cite"><h4>Record 2017–2026</h4><p id="cS2">U.S. Government Publishing Office. (2017–2026). <i>Congressional Record</i> (edição diária) [Texto HTML]. govinfo. https://www.govinfo.gov/app/collection/crec</p><button class="copy" data-copy="cS2">Copiar</button></div>
-   <div class="cite"><h4>Annals, Register e Globe</h4><p id="cS3">Internet Archive. (s.d.). <i>Annals of Congress</i>, <i>Register of Debates in Congress</i> e <i>Congressional Globe</i> [Digitalizações de microfilme e texto OCR]. https://archive.org/details/pub_united-states-congress-congressional-globe</p><button class="copy" data-copy="cS3">Copiar</button></div>
-   <div class="cite"><h4>Partidos</h4><p id="cS4">Lewis, J. B., Poole, K., Rosenthal, H., Boche, A., Rudkin, A., &amp; Sonnet, L. (2026). <i>Voteview: Congressional roll-call votes database</i>. https://voteview.com/</p><button class="copy" data-copy="cS4">Copiar</button></div>
+   <div class="cite"><h4 data-i="279">Record 1873–2017</h4><p id="cS1" data-i="280">Gentzkow, M., Shapiro, J. M., &amp; Taddy, M. (2018). <i>Congressional Record for the 43rd–114th Congresses: Parsed speeches and phrase counts</i> [Conjunto de dados]. Stanford Libraries. https://data.stanford.edu/congress_text</p><button class="copy" data-copy="cS1" data-i="281">Copiar</button></div>
+   <div class="cite"><h4 data-i="282">Record 2017–2026</h4><p id="cS2" data-i="283">U.S. Government Publishing Office. (2017–2026). <i>Congressional Record</i> (edição diária) [Texto HTML]. govinfo. https://www.govinfo.gov/app/collection/crec</p><button class="copy" data-copy="cS2" data-i="284">Copiar</button></div>
+   <div class="cite"><h4 data-i="285">Annals, Register e Globe</h4><p id="cS3" data-i="286">Internet Archive. (s.d.). <i>Annals of Congress</i>, <i>Register of Debates in Congress</i> e <i>Congressional Globe</i> [Digitalizações de microfilme e texto OCR]. https://archive.org/details/pub_united-states-congress-congressional-globe</p><button class="copy" data-copy="cS3" data-i="287">Copiar</button></div>
+   <div class="cite"><h4 data-i="288">Partidos</h4><p id="cS4" data-i="289">Lewis, J. B., Poole, K., Rosenthal, H., Boche, A., Rudkin, A., &amp; Sonnet, L. (2026). <i>Voteview: Congressional roll-call votes database</i>. https://voteview.com/</p><button class="copy" data-copy="cS4" data-i="290">Copiar</button></div>
   </div>
-  <p class="sm" style="margin-top:22px">O ficheiro <code>CITATION.cff</code> do repositório tem os mesmos dados em formato legível por máquina; o GitHub usa-o para o botão «Cite this repository». Código com licença MIT; dados derivados com licença CC BY 4.0.</p>
+  <p class="sm" style="margin-top:22px" data-i="291">Site público: <a href="https://oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis/">oliveirapedrojoao.github.io/USA-Congress-Debates-Analysis</a>. Dados e código: <a href="https://github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis">github.com/oliveirapedrojoao/USA-Congress-Debates-Analysis</a>. O ficheiro <code>CITATION.cff</code> do repositório tem os mesmos dados em formato legível por máquina; o GitHub usa-o para o botão «Cite this repository». Código com licença MIT; dados derivados com licença CC BY 4.0.</p>
  </div>
 </section>
 
@@ -644,16 +648,20 @@ footer p{max-width:none}
 <div id="tip" role="tooltip" style="position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;font:500 13px/1.35 'Inter Tight',sans-serif;padding:8px 10px;max-width:280px;display:none"></div>
 
 <script src="data/text.js"></script>
+<script src="data/i18n.en.js"></script>
 <script>
 {
 /* ---------- utilidades */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=new Intl.NumberFormat('pt-PT');
-const fmt=(x,d=0)=>x==null?'—':new Intl.NumberFormat('pt-PT',{maximumFractionDigits:d,minimumFractionDigits:d}).format(x);
+const I=window.I18N||{};let LANG='pt',LOC='pt-PT',nf=new Intl.NumberFormat(LOC);
+const tr=(pt,en)=>LANG==='en'?en:pt;
+const trMap=(m,k,fb)=>LANG==='en'&&I[m]&&I[m][k]!=null?I[m][k]:fb;
+const fmt=(x,d=0)=>x==null?'—':new Intl.NumberFormat(LOC,{maximumFractionDigits:d,minimumFractionDigits:d}).format(x);
 const C={ink:'#111',acc:'#FF3A1F',grey:'#9AA0A6',mid:'#50555b',light:'#C3C8CD',navy:'#14245E'};
 const SER={annals:'Annals of Congress',register:'Register of Debates',globe:'Congressional Globe',record:'Congressional Record'};
 const TXT=window.TXT||{};
+const PEAKS_EN=['Panama mission and piracy','Proposal to purchase Cuba','War with Spain','Sugar reciprocity treaty','Isle of Pines treaty','After the missile crisis'];
 const PEAKS=[[1825,'Missão ao Panamá e pirataria'],[1859,'Proposta de compra de Cuba'],[1898,'Guerra com Espanha'],[1903,'Tratado de reciprocidade do açúcar'],[1925,'Tratado da Ilha de Pinos'],[1963,'Depois da crise dos mísseis']];
 const MAC={territorio:'Território e anexação',escravatura:'Escravatura',guerra:'Guerra e intervenção',acucar:'Açúcar e comércio',guerrafria:'Guerra Fria e segurança',liberdade:'Independência e direitos humanos',embargo:'Embargo, migração e diálogo'};
 const SH={geoestrategia:'Geoestratégia',anexacao:'Anexação',escravatura:'Escravatura',pirataria:'Pirataria',espanha_colonia:'Espanha e colónia',independencia:'Independência',guerra_intervencao:'Guerra',protetorado:'Protetorado',comercio_acucar:'Comércio e açúcar',comunismo_guerra_fria:'Comunismo',sancoes_embargo:'Embargo',direitos_humanos:'Direitos humanos',migracao_exilio:'Migração',seguranca_terrorismo:'Segurança',normalizacao:'Normalização',guantanamo:'Guantánamo'};
@@ -661,7 +669,9 @@ const PCOL={'Democrata':'#111','Republicano':'#FF3A1F','Whig':'#6B7075','Federal
 const PORD=Object.keys(PCOL);
 let A=null,X=null,E=null,DEF=[];
 const st={e1:'e5',e2:'e5',e3:'e11',e4:'e5',pd:'desig',net:'1959–2026',netSel:null,bump:'direitos_humanos'};
-const short=f=>(A.frame_labels[f]||f).replace(/ \(.*/,'');
+const frameL=f=>trMap('frames',f,A.frame_labels[f]||f),desigL=k=>trMap('desig',k,A.desig_labels[k]||k),eraLab=e=>trMap('eras',e.key,e.label),regL=k=>trMap('reg',k,k),partyL=p=>trMap('party',p,p),macL=k=>trMap('mac',k,(MAC)[k]),shL=k=>trMap('sh',k,(SH)[k]);
+const whoL=w=>LANG!=='en'?w:((I.who||{})[w]??(I.words||[]).reduce((t,[a,b])=>t.split(a).join(b),w));
+const short=f=>frameL(f).replace(/ \(.*/,'');
 const eraL=k=>{const e=A.eras.find(x=>x.key===k);return e?`${e.start}–${e.end}`:k};
 const eraChip=k=>{const e=A.eras.find(x=>x.key===k);return `${e.start}–${String(e.end).slice(-2)}`};
 const mk=(n,cx,cy,r=12)=>`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${C.grey}"/><text x="${cx.toFixed(1)}" y="${(cy+r*.38).toFixed(1)}" text-anchor="middle" font-size="${Math.round(r*1.05)}" font-weight="600" fill="#fff">${n}</text>`;
@@ -695,7 +705,7 @@ function drawFlag(){
   [1789,1850,1898,1959,2026].forEach((y,i)=>{const x=(ycol(y)+.5)*s;o+=`<line x1="${x}" x2="${x}" y1="${fh+3}" y2="${fh+10}" stroke="${C.ink}"/><text ${T_()} x="${x}" y="${fh+24}" font-size="12" fill="${C.ink}" text-anchor="${i===0?'start':i===4?'end':'middle'}">${y}</text>`});
   [['ilha',3],['regime',17],['povo',31]].forEach(([k,row],i)=>{const c=F.cols.reduce((b,x,j)=>x[k]>F.cols[b][k]?j:b,0),cx=(c+.5)*s,cy=(row+.5)*s,r=Math.max(9,s*.8);
     o+=`<circle cx="${cx}" cy="${cy}" r="${s*.9}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>`+mk(i+1,Math.max(r+2,cx-s*1.9),cy-s*1.4,r)});
-  F.cols.forEach((c,i)=>{o+=`<rect x="${i*s}" y="0" width="${s}" height="${fh}" fill="transparent" data-tip="${Math.floor(c.y0)}–${Math.ceil(c.y1)-1} · ${nf.format(c.n)} passagens\n«the island of Cuba»: ${fmt(c.ilha,1)} por 100\n«Castro/Cuban regime»: ${fmt(c.regime,1)} por 100\n«the Cuban people»: ${fmt(c.povo,1)} por 100"/>`});
+  F.cols.forEach((c,i)=>{o+=`<rect x="${i*s}" y="0" width="${s}" height="${fh}" fill="transparent" data-tip="${Math.floor(c.y0)}–${Math.ceil(c.y1)-1} · ${nf.format(c.n)} ${tr('passagens','passages')}\n${tr('«the island of Cuba»','“the island of Cuba”')}: ${fmt(c.ilha,1)} ${tr('por 100','per 100')}\n${tr('«Castro/Cuban regime»','“Castro/Cuban regime”')}: ${fmt(c.regime,1)} ${tr('por 100','per 100')}\n${tr('«the Cuban people»','“the Cuban people”')}: ${fmt(c.povo,1)} ${tr('por 100','per 100')}"/>`});
   svg.innerHTML=o;
 }
 
@@ -705,7 +715,7 @@ function drawGantt(){
   const rows=[['annals',1789,1824],['register',1824,1837],['globe',1833,1873],['record',1873,2026]];
   $('gantt').innerHTML=rows.map(([k,a,b])=>{
     const seg=k==='record'?`<i style="left:${p(a)}%;width:${p(2017)-p(a)}%"></i><i class="r" style="left:${p(2017)}%;width:${p(2027)-p(2017)}%"></i>`:`<i style="left:${p(a)}%;width:${(p(b+1)-p(a)).toFixed(2)}%"></i>`;
-    return `<div class="grow"><span><b>${SER[k]}</b><span class="sm">${a}–${b} · ${fmt(S[k].words/1e6,1)} milhões de palavras</span></span><div class="track" data-tip="${SER[k]}, ${a}–${b}\n${nf.format(S[k].passages)} passagens, ${nf.format(S[k].mentions)} menções">${seg}</div><div class="num">${nf.format(S[k].passages)}</div></div>`}).join('');
+    return `<div class="grow"><span><b>${SER[k]}</b><span class="sm">${a}–${b} · ${fmt(S[k].words/1e6,1)} ${tr('milhões de palavras','million words')}</span></span><div class="track" data-tip="${SER[k]}, ${a}–${b}\n${nf.format(S[k].passages)} ${tr('passagens','passages')}, ${nf.format(S[k].mentions)} ${tr('menções','mentions')}">${seg}</div><div class="num">${nf.format(S[k].passages)}</div></div>`}).join('');
   $('gaxis').innerHTML=`<i></i><div>${[1800,1850,1900,1950,2000].map(y=>`<span style="left:${p(y)}%">${y}</span>`).join('')}</div><i></i>`;
 }
 
@@ -722,26 +732,26 @@ function drawStep(){
   for(let y=1800;y<=2000;y+=W<560?50:25)o+=`<text ${T_()} x="${Xs(y)}" y="${H-6}" text-anchor="middle" font-size="12" fill="${C.ink}">${y}</text>`;
   const pts=[];T.forEach(t=>{const y=Ys(t.all).toFixed(1);pts.push(`${Xs(t.y).toFixed(1)},${y}`,`${Xs(t.y+1).toFixed(1)},${y}`)});
   o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${C.acc}" stroke-width="1.8"/>`;
-  const m=meanRate();o+=`<line x1="${L}" x2="${W-R}" y1="${Ys(m)}" y2="${Ys(m)}" stroke="${C.ink}" stroke-dasharray="3 4"/><text ${T_()} x="${L+6}" y="${Ys(m)-6}" font-size="12" fill="${C.ink}">média de 1789–2026: ${fmt(m,0)}</text>`;
+  const m=meanRate();o+=`<line x1="${L}" x2="${W-R}" y1="${Ys(m)}" y2="${Ys(m)}" stroke="${C.ink}" stroke-dasharray="3 4"/><text ${T_()} x="${L+6}" y="${Ys(m)-6}" font-size="12" fill="${C.ink}">${tr('média de 1789–2026','1789–2026 average')}: ${fmt(m,0)}</text>`;
   PEAKS.forEach(([y],i)=>{const off={1898:-13,1903:9}[y]||0;o+=mk(i+1,Xs(y+.5)+off,Ys(rate(y))-17,11)});
   o+=`<line id="hair" x1="0" x2="0" y1="${Tp}" y2="${H-B}" stroke="${C.ink}" visibility="hidden"/>`;
   svg.innerHTML=o;svg.dataset.own='1';
   svg.onpointermove=svg.onpointerdown=ev=>{const r=svg.getBoundingClientRect(),y=Math.floor(x0+(ev.clientX-r.left-L)/(W-L-R)*(x1-x0)),t=T.find(q=>q.y===y),h=$('hair');
     if(!t){h.setAttribute('visibility','hidden');hideTip();return}
     h.setAttribute('x1',Xs(y+.5));h.setAttribute('x2',Xs(y+.5));h.setAttribute('visibility','visible');
-    showTip(`${y}: ${fmt(t.all,0)} menções por milhão de palavras\n${nf.format(t.mentions)} menções em ${fmt(t.words/1e6,1)} milhões de palavras`,ev)};
+    showTip(tr(`${y}: ${fmt(t.all,0)} menções por milhão de palavras\n${nf.format(t.mentions)} menções em ${fmt(t.words/1e6,1)} milhões de palavras`,`${y}: ${fmt(t.all,0)} mentions per million words\n${nf.format(t.mentions)} mentions in ${fmt(t.words/1e6,1)} million words`),ev)};
   svg.onpointerleave=()=>{$('hair').setAttribute('visibility','hidden');hideTip()};
 }
 function drawPeaks(){
   $('b1903').textContent=fmt(rate(1903),0);$('b1963').textContent=fmt(rate(1963),0);
-  $('peaks').innerHTML=PEAKS.map(([y,l],i)=>`<div><span class="mk">${i+1}</span><span class="num">${fmt(rate(y),0)}</span><span class="sm" style="color:var(--ink)">${y} · ${esc(l)}</span></div>`).join('');
+  $('peaks').innerHTML=PEAKS.map(([y,l],i)=>`<div><span class="mk">${i+1}</span><span class="num">${fmt(rate(y),0)}</span><span class="sm" style="color:var(--ink)">${y} · ${esc(tr(l,PEAKS_EN[i]))}</span></div>`).join('');
 }
 const YB=[[0,'#CDD1D5','menos de 10'],[10,'#EDC7BF','10–25'],[25,'#F7A592','25–50'],[50,'#FF7A5E','50–100'],[100,'#FF3A1F','100–200'],[200,'#B8270F','200–400'],[400,'#6E1606','400 ou mais']];
 function drawYears(){
   const T={};TL().forEach(t=>T[t.y]=t);let h='<em></em>'+[0,1,2,3,4,5,6,7,8,9].map(i=>`<em style="text-align:center">${i}</em>`).join('');
-  for(let d=1780;d<=2020;d+=10){h+=`<em>${d}</em>`;for(let i=0;i<10;i++){const y=d+i,t=T[y];if(!t){h+='<span></span>';continue}const c=[...YB].reverse().find(b=>t.all>=b[0]);h+=`<span style="background:${c[1]}" data-tip="${y}: ${fmt(t.all,0)} menções por milhão de palavras"></span>`}}
+  for(let d=1780;d<=2020;d+=10){h+=`<em>${d}</em>`;for(let i=0;i<10;i++){const y=d+i,t=T[y];if(!t){h+='<span></span>';continue}const c=[...YB].reverse().find(b=>t.all>=b[0]);h+=`<span style="background:${c[1]}" data-tip="${y}: ${fmt(t.all,0)} ${tr('menções por milhão de palavras','mentions per million words')}"></span>`}}
   $('years').innerHTML=h;
-  $('yscale').innerHTML='Menções por milhão de palavras: '+YB.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]}</span>`).join('');
+  $('yscale').innerHTML=tr('Menções por milhão de palavras: ','Mentions per million words: ')+YB.map(b=>`<span><i style="background:${b[1]}"></i>${b[2]==='menos de 10'?tr(b[2],'under 10'):b[2]==='400 ou mais'?tr(b[2],'400 or more'):b[2]}</span>`).join('');
 }
 
 /* ---------- 4. temas */
@@ -750,24 +760,24 @@ function drawArcs(){
   const O=X.macro.order,P=X.macro.periods;
   $('arcs').innerHTML=Object.entries(P).map(([per,sh],i)=>{
     const dom=O.reduce((b,k)=>sh[k]>sh[b]?k:b,O[0]);let s='';
-    O.forEach((k,j)=>{const r=138-j*19;s+=`<circle cx="150" cy="150" r="${r}" fill="none" stroke="${C.light}" stroke-width="13"/>`+arc(150,150,r,sh[k]/100,k===dom?C.acc:C.ink,13).replace('/>',` data-tip="${esc(MAC[k])} · ${per}: ${fmt(sh[k],1)}%"/>`);if(i===0)s+=mk(j+1,138,150-r,8.5)});
+    O.forEach((k,j)=>{const r=138-j*19;s+=`<circle cx="150" cy="150" r="${r}" fill="none" stroke="${C.light}" stroke-width="13"/>`+arc(150,150,r,sh[k]/100,k===dom?C.acc:C.ink,13).replace('/>',` data-tip="${esc(macL(k))} · ${per}: ${fmt(sh[k],1)}%"/>`);if(i===0)s+=mk(j+1,138,150-r,8.5)});
     const sec=O.filter(k=>k!==dom).sort((a,b)=>sh[b]-sh[a]).slice(0,2);
-    return `<figure><svg viewBox="0 0 300 300" role="img" aria-label="${per}: ${esc(MAC[dom])} ${fmt(sh[dom],0)}%">${s}</svg><figcaption><div class="per">${per}</div><div class="num">${fmt(sh[dom],0)}%</div><b>${esc(MAC[dom])}</b><span class="sm">depois: ${sec.map(k=>`${esc(MAC[k].toLowerCase())} ${fmt(sh[k],0)}%`).join(', ')} · ${nf.format(sh.n)} passagens</span></figcaption></figure>`}).join('');
-  $('leg7').innerHTML=O.map((k,j)=>`<div><span class="mk">${j+1}</span><span><b>${esc(MAC[k])}</b><span class="sm">${Object.values(P).map(sh=>fmt(sh[k],0)+'%').join(' · ')}</span></span></div>`).join('')+`<p class="sm" style="grid-column:1/-1;margin:4px 0 0">Valores por ordem: ${Object.keys(P).join(' · ')}. A vermelho, o tema dominante de cada período.</p>`;
+    return `<figure><svg viewBox="0 0 300 300" role="img" aria-label="${per}: ${esc(macL(dom))} ${fmt(sh[dom],0)}%">${s}</svg><figcaption><div class="per">${per}</div><div class="num">${fmt(sh[dom],0)}%</div><b>${esc(macL(dom))}</b><span class="sm">${tr('depois','then')}: ${sec.map(k=>`${esc(macL(k).toLowerCase())} ${fmt(sh[k],0)}%`).join(', ')} · ${nf.format(sh.n)} ${tr('passagens','passages')}</span></figcaption></figure>`}).join('');
+  $('leg7').innerHTML=O.map((k,j)=>`<div><span class="mk">${j+1}</span><span><b>${esc(macL(k))}</b><span class="sm">${Object.values(P).map(sh=>fmt(sh[k],0)+'%').join(' · ')}</span></span></div>`).join('')+`<p class="sm" style="grid-column:1/-1;margin:4px 0 0">${tr(`Valores por ordem: ${Object.keys(P).join(' · ')}. A vermelho, o tema dominante de cada período.`,`Values in order: ${Object.keys(P).join(' · ')}. In red, the dominant theme of each period.`)}</p>`;
 }
 const KEYF=['anexacao','comercio_acucar','comunismo_guerra_fria','direitos_humanos'];
 function drawBump(){
   const svg=$('bump'),[W,H]=size(svg);if(!W)return;
   const eras=A.eras.map(e=>e.key),fr=Object.keys(A.frame_labels),rank={};
   eras.forEach(e=>[...fr].sort((a,b)=>A.frames_era[e][b]-A.frames_era[e][a]).forEach((f,i)=>{(rank[f]=rank[f]||{})[e]=i+1}));
-  const mob=W<700,L=mob?6:140,R=mob?112:150,Tp=36,B=12,lab=f=>SH[f];
+  const mob=W<700,L=mob?6:140,R=mob?112:150,Tp=36,B=12,lab=f=>shL(f);
   const Xs=i=>L+i*(W-L-R)/(eras.length-1),Ys=r=>Tp+(r-1)*(H-Tp-B)/15;
   let o='';
   eras.forEach((e,i)=>{const y=A.eras[i].start;o+=`<text ${T_()} x="${Xs(i)}" y="14" text-anchor="middle" font-size="11" fill="${C.mid}">${mob&&i%2?'':y}</text><line x1="${Xs(i)}" x2="${Xs(i)}" y1="22" y2="${H-B}" stroke="#000" stroke-opacity=".08"/>`});
   const ordered=[...fr].sort((a,b)=>(a===st.bump)-(b===st.bump)||KEYF.includes(a)-KEYF.includes(b));
   ordered.forEach(f=>{const hi=f===st.bump,key=KEYF.includes(f),col=hi?C.acc:key?C.ink:C.light,w=hi?4:key?2.2:1.5;
     o+=`<polyline points="${eras.map((e,i)=>`${Xs(i).toFixed(1)},${Ys(rank[f][e]).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
-    eras.forEach((e,i)=>{o+=`<circle cx="${Xs(i).toFixed(1)}" cy="${Ys(rank[f][e]).toFixed(1)}" r="${hi?5:3.4}" fill="${col}" data-tip="${esc(short(f))} · ${eraL(e)}\n${rank[f][e]}.º lugar, ${fmt(A.frames_era[e][f],1)}% das passagens"/>`});
+    eras.forEach((e,i)=>{o+=`<circle cx="${Xs(i).toFixed(1)}" cy="${Ys(rank[f][e]).toFixed(1)}" r="${hi?5:3.4}" fill="${col}" data-tip="${esc(short(f))} · ${eraL(e)}\n${tr(rank[f][e]+'.º lugar','rank '+rank[f][e])}, ${fmt(A.frames_era[e][f],1)}% ${tr('das passagens','of passages')}"/>`});
     const fc=hi?C.acc:key?C.ink:C.mid,fw=hi||key?600:400;
     o+=`<text ${T_()} data-f="${f}" x="${W-R+10}" y="${Ys(rank[f][eras[eras.length-1]])+4}" font-size="${mob?11:13}" font-weight="${fw}" fill="${fc}" style="cursor:pointer">${esc(lab(f))}</text>`;
     if(!mob)o+=`<text ${T_()} data-f="${f}" x="${L-10}" y="${Ys(rank[f][eras[0]])+4}" text-anchor="end" font-size="13" font-weight="${fw}" fill="${fc}" style="cursor:pointer">${esc(lab(f))}</text>`});
@@ -781,25 +791,25 @@ function drawNet(){
   const pct=c=>c/n*100,sel=st.netSel;let o='';
   const E2=P.pairs.filter(p=>pct(p[2])>=2).sort((a,b)=>((a[0]===sel||a[1]===sel)-(b[0]===sel||b[1]===sel))||a[2]-b[2]);
   E2.forEach(([i,j,c])=>{const on=sel==null||i===sel||j===sel,[x1,y1]=pos[i],[x2,y2]=pos[j],qx=(x1+x2)/2*.45+cx*.55,qy=(y1+y2)/2*.45+cy*.55;
-    o+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${sel!=null&&on?C.acc:C.ink}" stroke-opacity="${on?(sel!=null?.85:.32):.07}" stroke-width="${(.6+pct(c)*.42).toFixed(2)}" data-tip="${esc(short(fr[i]))} + ${esc(short(fr[j]))}\n${fmt(pct(c),1)}% das passagens de ${st.net}"/>`});
+    o+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${sel!=null&&on?C.acc:C.ink}" stroke-opacity="${on?(sel!=null?.85:.32):.07}" stroke-width="${(.6+pct(c)*.42).toFixed(2)}" data-tip="${esc(short(fr[i]))} + ${esc(short(fr[j]))}\n${fmt(pct(c),1)}% ${tr('das passagens de','of passages in')} ${st.net}"/>`});
   fr.forEach((f,i)=>{const [x,y,a]=pos[i],v=pct(P.single[f]),r=3+Math.sqrt(v)*1.7,on=sel==null||sel===i||P.pairs.some(p=>(p[0]===sel&&p[1]===i||p[1]===sel&&p[0]===i)&&pct(p[2])>=2);
     const part=P.pairs.filter(p=>p[0]===i||p[1]===i).slice(0,3).map(p=>`${short(fr[p[0]===i?p[1]:p[0]])} ${fmt(pct(p[2]),0)}%`).join(', ');
     const ca=Math.cos(a),sa=Math.sin(a),lx=x+ca*(r+8),ly=y+sa*(r+8)+4+(sa>.9?6:sa<-.9?-4:0);
-    o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${sel===i?C.acc:C.ink}" fill-opacity="${on?1:.25}" data-i="${i}" style="cursor:pointer" data-tip="${esc(short(f))}: ${fmt(v,0)}% das passagens\nmais ligado a: ${esc(part)}"/>`;
-    o+=`<text ${T_()} data-i="${i}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="${mob?10.5:13}" font-weight="${sel===i?600:500}" fill="${on?C.ink:C.grey}" text-anchor="${ca>.25?'start':ca<-.25?'end':'middle'}" style="cursor:pointer">${esc(SH[f])}</text>`});
+    o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${sel===i?C.acc:C.ink}" fill-opacity="${on?1:.25}" data-i="${i}" style="cursor:pointer" data-tip="${esc(short(f))}: ${fmt(v,0)}% ${tr('das passagens','of passages')}\n${tr('mais ligado a','most linked to')}: ${esc(part)}"/>`;
+    o+=`<text ${T_()} data-i="${i}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="${mob?10.5:13}" font-weight="${sel===i?600:500}" fill="${on?C.ink:C.grey}" text-anchor="${ca>.25?'start':ca<-.25?'end':'middle'}" style="cursor:pointer">${esc(shL(f))}</text>`});
   svg.innerHTML=o;
   svg.onclick=ev=>{const t=ev.target.closest('[data-i]');st.netSel=t?(st.netSel===+t.dataset.i?null:+t.dataset.i):null;drawNet()};
-  const top=P.pairs.slice(0,3).map(p=>`${short(fr[p[0]]).toLowerCase()} com ${short(fr[p[1]]).toLowerCase()} (${fmt(pct(p[2]),0)}%)`);
-  $('netTxt').textContent=`Em ${st.net}, os pares mais frequentes são ${top[0]}, ${top[1]} e ${top[2]}, em ${nf.format(n)} passagens.`;
+  const top=P.pairs.slice(0,3).map(p=>`${short(fr[p[0]]).toLowerCase()} ${tr('com','with')} ${short(fr[p[1]]).toLowerCase()} (${fmt(pct(p[2]),0)}%)`);
+  $('netTxt').textContent=tr(`Em ${st.net}, os pares mais frequentes são ${top[0]}, ${top[1]} e ${top[2]}, em ${nf.format(n)} passagens.`,`In ${st.net}, the most frequent pairs are ${top[0]}, ${top[1]} and ${top[2]}, out of ${nf.format(n)} passages.`);
 }
 function drawMult(){
   const B=A.frames_bin,keys=TXT.frameOrder||Object.keys(A.frame_labels);
-  $('mult').innerHTML=keys.map(f=>{const pk=B.reduce((a,b)=>b[f]>a[f]?b:a,B[0]);return `<figure><figcaption>${esc(short(f))}<span>máx. ${pk.b}–${pk.b+4}: ${fmt(pk[f],0)}%</span></figcaption><svg data-f="${f}" role="img" aria-label="${esc(short(f))}"></svg></figure>`}).join('');
+  $('mult').innerHTML=keys.map(f=>{const pk=B.reduce((a,b)=>b[f]>a[f]?b:a,B[0]);return `<figure><figcaption>${esc(short(f))}<span>${tr('máx.','max.')} ${pk.b}–${pk.b+4}: ${fmt(pk[f],0)}%</span></figcaption><svg data-f="${f}" role="img" aria-label="${esc(short(f))}"></svg></figure>`}).join('');
   $('mult').querySelectorAll('svg').forEach(sv=>{const f=sv.dataset.f,[W,H]=size(sv);if(!W)return;
     const x0=1785,x1=2030,Xs=y=>(y-x0)/(x1-x0)*W,mx=Math.max(...B.map(b=>b[f]),5),Ys=v=>H-16-(v/mx)*(H-24);
     const seg=(cond,col)=>{const p=[];B.forEach(b=>{if(cond(b.b))p.push(`${Xs(b.b).toFixed(1)},${Ys(b[f]).toFixed(1)}`,`${Xs(b.b+5).toFixed(1)},${Ys(b[f]).toFixed(1)}`)});return `<polyline points="${p.join(' ')}" fill="none" stroke="${col}" stroke-width="1.8"/>`};
     let s=`<line x1="0" x2="${W}" y1="${H-16}" y2="${H-16}" stroke="#000" stroke-opacity=".35"/>`+seg(b=>b<1959,C.ink)+seg(b=>b>=1955,C.acc);
-    B.forEach(b=>{s+=`<rect x="${Xs(b.b)}" y="0" width="${Xs(b.b+5)-Xs(b.b)}" height="${H-16}" fill="transparent" data-tip="${esc(short(f))} · ${b.b}–${b.b+4}\n${fmt(b[f],1)}% de ${nf.format(b.n)} passagens"/>`});
+    B.forEach(b=>{s+=`<rect x="${Xs(b.b)}" y="0" width="${Xs(b.b+5)-Xs(b.b)}" height="${H-16}" fill="transparent" data-tip="${esc(short(f))} · ${b.b}–${b.b+4}\n${fmt(b[f],1)}% ${tr('de','of')} ${nf.format(b.n)} ${tr('passagens','passages')}"/>`});
     [1800,1900,2000].forEach(d=>{s+=`<text ${T_()} x="${Xs(d)}" y="${H-3}" font-size="10" fill="${C.mid}" text-anchor="middle">${d}</text>`});
     sv.innerHTML=s});
 }
@@ -813,7 +823,7 @@ function dots100(v,col,pitch=9,r=3.3,n=10){let s='';for(let i=0;i<100;i++){const
 function drawNames(){
   const D=A.desig_era;
   $('drows').innerHTML=NAMES.map(([k,a,b])=>{const v1=D[a][k],v2=D[b][k];
-    return `<div class="drow"><div><b>${esc(A.desig_labels[k].replace(/ \/ dictatorship/,''))}</b><span class="sm">${eraL(a)} → ${eraL(b)}</span></div><figure><svg viewBox="0 0 90 90" role="img" aria-label="${fmt(v1,0)} em 100">${dots100(v1,C.ink)}</svg>${eraL(a)}</figure><figure><svg viewBox="0 0 90 90" role="img" aria-label="${fmt(v2,0)} em 100">${dots100(v2,C.acc)}</svg>${eraL(b)}</figure><div class="num">${fmt(v1,0)}<s> → </s><span style="color:var(--acc)">${fmt(v2,0)}</span></div></div>`}).join('');
+    return `<div class="drow"><div><b>${esc(desigL(k).replace(/ \/ dictatorship/,''))}</b><span class="sm">${eraL(a)} → ${eraL(b)}</span></div><figure><svg viewBox="0 0 90 90" role="img" aria-label="${fmt(v1,0)} ${tr('em 100','in 100')}">${dots100(v1,C.ink)}</svg>${eraL(a)}</figure><figure><svg viewBox="0 0 90 90" role="img" aria-label="${fmt(v2,0)} ${tr('em 100','in 100')}">${dots100(v2,C.acc)}</svg>${eraL(b)}</figure><div class="num">${fmt(v1,0)}<s> → </s><span style="color:var(--acc)">${fmt(v2,0)}</span></div></div>`}).join('');
 }
 function drawBub(){
   const svg=$('bub'),W=Math.max(svg.clientWidth,760);
@@ -823,32 +833,32 @@ function drawBub(){
   let o='';
   eras.forEach((e,i)=>{const x=L+(i+.5)*cw,er=A.eras[i];o+=`<text ${T_()} x="${x}" y="16" text-anchor="middle" font-size="12" font-weight="600" fill="${C.ink}">${er.start}</text><text ${T_()} x="${x}" y="31" text-anchor="middle" font-size="11" fill="${C.mid}">–${String(er.end).slice(-2)}</text>`});
   rows.forEach((r,j)=>{const y=Tp+j*rh+rh/2,vals=eras.map(e=>A.desig_era[e][r]),top=Math.max(...vals);
-    o+=`<line x1="0" x2="${W}" y1="${y+rh/2}" y2="${y+rh/2}" stroke="#000" stroke-opacity=".1"/><text ${T_()} x="0" y="${y+4}" font-size="13" fill="${C.ink}">${esc(A.desig_labels[r])}</text>`;
-    vals.forEach((v,i)=>{if(!v)return;const rr=Math.max(1.2,Math.sqrt(v/mx)*rm);o+=`<circle cx="${(L+(i+.5)*cw).toFixed(1)}" cy="${y}" r="${rr.toFixed(1)}" fill="${v===top?C.acc:C.ink}" data-tip="${esc(A.desig_labels[r])} · ${eraL(eras[i])}\n${fmt(v,2)} por 100 passagens"/>`})});
+    o+=`<line x1="0" x2="${W}" y1="${y+rh/2}" y2="${y+rh/2}" stroke="#000" stroke-opacity=".1"/><text ${T_()} x="0" y="${y+4}" font-size="13" fill="${C.ink}">${esc(desigL(r))}</text>`;
+    vals.forEach((v,i)=>{if(!v)return;const rr=Math.max(1.2,Math.sqrt(v/mx)*rm);o+=`<circle cx="${(L+(i+.5)*cw).toFixed(1)}" cy="${y}" r="${rr.toFixed(1)}" fill="${v===top?C.acc:C.ink}" data-tip="${esc(desigL(r))} · ${eraL(eras[i])}\n${fmt(v,2)} ${tr('por 100 passagens','per 100 passages')}"/>`})});
   svg.innerHTML=o;
 }
-function wlist(el,arr){const mx=Math.max(...arr.map(x=>x.per100),.01);el.innerHTML=arr.slice(0,10).map(x=>`<li><span>${esc(x.w)}</span><i style="width:${(x.per100/mx*100).toFixed(1)}%"></i><em>${fmt(x.per100,1)}</em></li>`).join('')||'<li class="sm">Quase não há ocorrências nesta época.</li>'}
+function wlist(el,arr){const mx=Math.max(...arr.map(x=>x.per100),.01);el.innerHTML=arr.slice(0,10).map(x=>`<li><span>${esc(x.w)}</span><i style="width:${(x.per100/mx*100).toFixed(1)}%"></i><em>${fmt(x.per100,1)}</em></li>`).join('')||`<li class="sm">${tr('Quase não há ocorrências nesta época.','Almost no occurrences in this era.')}</li>`}
 function drawWords(){wlist($('preList'),A.pre_cuba[st.e1]);wlist($('postList'),A.cuban_post[st.e1])}
 
 /* ---------- 6. alvos */
-const TG=[['hostil_espanha','Condenação de Espanha','Contra Espanha'],['hostil_regime','Condenação do governo cubano','Contra o governo'],['simpatia_povo','Simpatia pelo povo cubano','Simpatia pelo povo'],['paternalismo','Vocabulário de tutela','Tutela']];
+const TG=[['hostil_espanha','Condenação de Espanha','Contra Espanha','Condemnation of Spain','Against Spain'],['hostil_regime','Condenação do governo cubano','Contra o governo','Condemnation of the Cuban government','Against the government'],['simpatia_povo','Simpatia pelo povo cubano','Simpatia pelo povo','Sympathy for the Cuban people','Sympathy for the people'],['paternalismo','Vocabulário de tutela','Tutela','Tutelage vocabulary','Tutelage']];
 function drawSlope(){
   const svg=$('slope'),[W,H]=size(svg);if(!W)return;
   const S=A.stance_era,mob=W<520,XA=mob?44:80,XB=W-(mob?122:230),Tp=70,B=20,mx=20,Ys=v=>Tp+(H-Tp-B)*(1-v/mx);
   $('sl0').textContent=fmt(S.e5.hostil_regime,1);$('sl1').textContent=fmt(S.e10.hostil_regime,1);
   let o='';
   [0,5,10,15,20].forEach(v=>{o+=`<line x1="${XA}" x2="${XB}" y1="${Ys(v)}" y2="${Ys(v)}" stroke="#000" stroke-opacity="${v?.1:.4}"/><text ${T_()} x="${(XA+XB)/2}" y="${Ys(v)-4}" text-anchor="middle" font-size="11" fill="${C.mid}">${v}</text>`});
-  [[XA,'1895–1902','guerra com Espanha'],[XB,'1991–2013','pós-soviético']].forEach(([x,a,b],i)=>{const tx=i===0&&mob?4:x,an=i===0&&mob?'start':'middle';o+=`<line x1="${x}" x2="${x}" y1="${Tp-12}" y2="${H-B}" stroke="${C.ink}"/><text ${T_()} x="${tx}" y="22" text-anchor="${an}" font-size="13" font-weight="600" fill="${C.ink}">${a}</text><text ${T_()} x="${tx}" y="40" text-anchor="${an}" font-size="12" fill="${C.mid}">${b}</text>`});
+  [[XA,'1895–1902',tr('guerra com Espanha','war with Spain')],[XB,'1991–2013',tr('pós-soviético','post-Soviet')]].forEach(([x,a,b],i)=>{const tx=i===0&&mob?4:x,an=i===0&&mob?'start':'middle';o+=`<line x1="${x}" x2="${x}" y1="${Tp-12}" y2="${H-B}" stroke="${C.ink}"/><text ${T_()} x="${tx}" y="22" text-anchor="${an}" font-size="13" font-weight="600" fill="${C.ink}">${a}</text><text ${T_()} x="${tx}" y="40" text-anchor="${an}" font-size="12" fill="${C.mid}">${b}</text>`});
   const nudge={hostil_espanha:[4,-6],simpatia_povo:[-4,12],hostil_regime:[0,0],paternalismo:[0,-12]};
-  TG.forEach(([k,l,l2])=>{const a=S.e5[k],b=S.e10[k],col=k==='hostil_regime'?C.acc:C.ink,[nl,nr]=nudge[k];
-    o+=`<line x1="${XA}" y1="${Ys(a)}" x2="${XB}" y2="${Ys(b)}" stroke="${col}" stroke-width="${col===C.acc?3.2:1.6}"/><circle cx="${XA}" cy="${Ys(a)}" r="6" fill="${col}" data-tip="${esc(l)} · 1895–1902: ${fmt(a,1)} por 100"/><circle cx="${XB}" cy="${Ys(b)}" r="6" fill="${col}" data-tip="${esc(l)} · 1991–2013: ${fmt(b,1)} por 100"/>`;
+  TG.forEach(([k,lp,l2p,le,l2e])=>{const l=tr(lp,le),l2=tr(l2p,l2e);const a=S.e5[k],b=S.e10[k],col=k==='hostil_regime'?C.acc:C.ink,[nl,nr]=nudge[k];
+    o+=`<line x1="${XA}" y1="${Ys(a)}" x2="${XB}" y2="${Ys(b)}" stroke="${col}" stroke-width="${col===C.acc?3.2:1.6}"/><circle cx="${XA}" cy="${Ys(a)}" r="6" fill="${col}" data-tip="${esc(l)} · 1895–1902: ${fmt(a,1)} ${tr('por 100','per 100')}"/><circle cx="${XB}" cy="${Ys(b)}" r="6" fill="${col}" data-tip="${esc(l)} · 1991–2013: ${fmt(b,1)} ${tr('por 100','per 100')}"/>`;
     o+=`<text ${T_()} x="${XA-12}" y="${Ys(a)+5+nl}" text-anchor="end" font-size="14" font-weight="600" fill="${col}">${fmt(a,1)}</text>`;
     o+=`<text ${T_()} x="${XB+12}" y="${Ys(b)+nr}" font-size="${mob?12:14}" font-weight="600" fill="${col}"><tspan>${fmt(b,1)}</tspan><tspan x="${XB+12}" dy="${mob?14:17}" font-weight="500">${esc(mob?l2:l)}</tspan></text>`});
   svg.innerHTML=o;
 }
 function drawStance(){
   const svg=$('stance'),[W,H]=size(svg);if(!W)return;
-  const eras=A.eras,mob=W<640,ser=[['hostil_espanha','condenação de Espanha',C.grey,''],['hostil_regime','condenação do governo cubano',C.acc,''],['simpatia_povo','simpatia pelo povo cubano',C.ink,''],['paternalismo','vocabulário de tutela',C.ink,'5 5']];
+  const eras=A.eras,mob=W<640,ser=[['hostil_espanha',tr('condenação de Espanha','condemnation of Spain'),C.grey,''],['hostil_regime',tr('condenação do governo cubano','condemnation of the Cuban government'),C.acc,''],['simpatia_povo',tr('simpatia pelo povo cubano','sympathy for the Cuban people'),C.ink,''],['paternalismo',tr('vocabulário de tutela','tutelage vocabulary'),C.ink,'5 5']];
   const L=10,R=mob?10:210,Tp=mob?64:16,B=32,mx=21,Xs=i=>L+i*(W-L-R)/(eras.length-1),Ys=v=>H-B-(v/mx)*(H-B-Tp);
   let o='';
   [5,10,15,20].forEach(v=>{o+=`<line x1="${L}" x2="${W-R}" y1="${Ys(v)}" y2="${Ys(v)}" stroke="#000" stroke-opacity=".1"/><text ${T_()} x="${L}" y="${Ys(v)-4}" font-size="11" fill="${C.mid}">${v}</text>`});
@@ -857,7 +867,7 @@ function drawStance(){
   const ends=[];
   ser.forEach(([k,l,c,d],si)=>{const p=eras.map((e,i)=>[Xs(i),Ys(A.stance_era[e.key][k])]);
     o+=`<polyline points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${c===C.acc?3:2}" stroke-dasharray="${d}"/>`;
-    p.forEach((q,i)=>{o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4" fill="${c}" data-tip="${esc(l)} · ${eraL(eras[i].key)}\n${fmt(A.stance_era[eras[i].key][k],1)} por 100 passagens"/>`});
+    p.forEach((q,i)=>{o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4" fill="${c}" data-tip="${esc(l)} · ${eraL(eras[i].key)}\n${fmt(A.stance_era[eras[i].key][k],1)} ${tr('por 100 passagens','per 100 passages')}"/>`});
     if(mob)o+=`<line x1="${L+(si%2)*(W/2)}" x2="${L+(si%2)*(W/2)+18}" y1="${10+Math.floor(si/2)*22}" y2="${10+Math.floor(si/2)*22}" stroke="${c}" stroke-width="3" stroke-dasharray="${d}"/><text ${T_()} x="${L+(si%2)*(W/2)+24}" y="${14+Math.floor(si/2)*22}" font-size="11" fill="${C.ink}">${esc(l)}</text>`;
     ends.push({y:p[p.length-1][1],l,c})});
   if(!mob){ends.sort((a,b)=>a.y-b.y);let last=-99;ends.forEach(e=>{const y=Math.max(e.y,last+17);last=y;o+=`<text ${T_()} x="${W-R+10}" y="${y+4}" font-size="13" font-weight="600" fill="${e.c===C.grey?C.mid:e.c}">${esc(e.l)}</text>`})}
@@ -873,9 +883,9 @@ function drawReg(){
   const TK=[[.25,'×¼'],[.5,'×½'],[1,'×1'],[2,'×2'],[4,'×4'],[8,'×8'],[16,'×16'],[32,'×32'],[64,'×64']].filter((t,i)=>!mob||i%2===0);
   let o='';
   TK.forEach(([v,l])=>{o+=`<line x1="${Xs(v)}" x2="${Xs(v)}" y1="${Tp-8}" y2="${H}" stroke="#000" stroke-opacity="${v===1?.55:.1}"/><text ${T_()} x="${Xs(v)}" y="18" text-anchor="middle" font-size="12" fill="${v===1?C.ink:C.mid}" font-weight="${v===1?600:400}">${l}</text>`});
-  keys.forEach((k,j)=>{const r=Rg[k],y=Tp+j*rh+rh/2+(mob?8:0),v=r.ratio,tipT=`${k} · ${eraL(st.e4)}\n${fmt(r.cuba,2)} por 1 000 palavras nas passagens sobre Cuba\n${fmt(r.bg,2)} por 1 000 palavras na amostra`;
-    o+=mob?`<text ${T_()} x="${L}" y="${y-13}" font-size="12" fill="${C.ink}">${esc(k)}</text>`:`<text ${T_()} x="${L-14}" y="${y+4}" text-anchor="end" font-size="14" fill="${C.ink}">${esc(k)}</text>`;
-    if(!v){o+=`<text ${T_()} x="${Xs(1)+10}" y="${y+4}" font-size="12" fill="${C.mid}" data-tip="${esc(tipT)}">sem ocorrências suficientes</text>`;return}
+  keys.forEach((k,j)=>{const r=Rg[k],y=Tp+j*rh+rh/2+(mob?8:0),v=r.ratio,tipT=tr(`${k} · ${eraL(st.e4)}\n${fmt(r.cuba,2)} por 1 000 palavras nas passagens sobre Cuba\n${fmt(r.bg,2)} por 1 000 palavras na amostra`,`${regL(k)} · ${eraL(st.e4)}\n${fmt(r.cuba,2)} per 1,000 words in passages about Cuba\n${fmt(r.bg,2)} per 1,000 words in the sample`);
+    o+=mob?`<text ${T_()} x="${L}" y="${y-13}" font-size="12" fill="${C.ink}">${esc(regL(k))}</text>`:`<text ${T_()} x="${L-14}" y="${y+4}" text-anchor="end" font-size="14" fill="${C.ink}">${esc(regL(k))}</text>`;
+    if(!v){o+=`<text ${T_()} x="${Xs(1)+10}" y="${y+4}" font-size="12" fill="${C.mid}" data-tip="${esc(tipT)}">${tr('sem ocorrências suficientes','not enough occurrences')}</text>`;return}
     const col=v>=2?C.acc:C.ink;
     o+=`<line x1="${Xs(1)}" x2="${Xs(v)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2.5"/><circle cx="${Xs(v)}" cy="${y}" r="7" fill="${col}" data-tip="${esc(tipT)}"/><text ${T_()} x="${Xs(v)+(v>=1?12:-12)}" y="${y+4}" text-anchor="${v>=1?'start':'end'}" font-size="13" font-weight="600" fill="${col}">×${fmt(v,v>=10?0:1)}</text>`});
   svg.innerHTML=o;
@@ -884,22 +894,22 @@ function drawReg(){
 /* ---------- 8. épocas */
 function drawRiver(){
   $('river').innerHTML=A.eras.map(e=>{const kw=A.key_vs_eras[e.key].slice(0,7),mx=kw[0].ll;
-    return `<div><h4>${e.start}–${e.end}<span>${esc(e.label)}</span></h4>${kw.map((x,i)=>`<p style="font-size:${(14+Math.sqrt(x.ll/mx)*15).toFixed(0)}px;${i===0?'color:var(--acc)':''}" data-tip="${esc(x.w)}: G² = ${fmt(x.ll,0)}\n${nf.format(x.n)} ocorrências na época">${esc(x.w)}</p>`).join('')}</div>`}).join('');
+    return `<div><h4>${e.start}–${e.end}<span>${esc(eraLab(e))}</span></h4>${kw.map((x,i)=>`<p style="font-size:${(14+Math.sqrt(x.ll/mx)*15).toFixed(0)}px;${i===0?'color:var(--acc)':''}" data-tip="${esc(x.w)}: G² = ${fmt(x.ll,0)}\n${nf.format(x.n)} ${tr('ocorrências na época','occurrences in the era')}">${esc(x.w)}</p>`).join('')}</div>`}).join('');
 }
 function drawEra(){
-  const k=st.e2,e=A.eras.find(x=>x.key===k),n=A.frames_era[k].n,kw=A.key_vs_eras[k].slice(0,22),bg=(A.key_vs_bg[k]||[]).slice(0,12),mx=Math.max(...kw.map(x=>x.ll)),qs=(TXT.quotes||{})[k]||[],sp=A.speakers_era[k]||[];
-  $('eraPanel').innerHTML=`<div class="eraHead"><div><h3 style="font-size:clamp(26px,3.6vw,40px)">${esc(e.label)}</h3><div class="sm" style="margin-top:6px">${e.start}–${e.end}</div></div><div style="text-align:right"><div class="num">${nf.format(n)}</div><div class="sm">passagens</div></div></div>
-  ${(TXT.eraNotes||{})[k]?`<p style="margin-top:16px">${TXT.eraNotes[k]}</p>`:''}
+  const note=trMap('eraNotes',st.e2,(TXT.eraNotes||{})[st.e2]),k=st.e2,e=A.eras.find(x=>x.key===k),n=A.frames_era[k].n,kw=A.key_vs_eras[k].slice(0,22),bg=(A.key_vs_bg[k]||[]).slice(0,12),mx=Math.max(...kw.map(x=>x.ll)),qs=(TXT.quotes||{})[k]||[],sp=A.speakers_era[k]||[];
+  $('eraPanel').innerHTML=`<div class="eraHead"><div><h3 style="font-size:clamp(26px,3.6vw,40px)">${esc(eraLab(e))}</h3><div class="sm" style="margin-top:6px">${e.start}–${e.end}</div></div><div style="text-align:right"><div class="num">${nf.format(n)}</div><div class="sm">${tr('passagens','passages')}</div></div></div>
+  ${note?`<p style="margin-top:16px">${note}</p>`:''}
   <div class="eraGrid"><div>
-   <div class="k">Palavras que distinguem esta época das outras</div>
-   <div class="cloud">${kw.map(x=>`<span style="font-size:${(15+Math.sqrt(x.ll/mx)*26).toFixed(0)}px;color:${x.ll/mx>.45?'var(--acc)':'inherit'}" data-tip="G² = ${fmt(x.ll,0)} · ${nf.format(x.n)} ocorrências">${esc(x.w)}</span>`).join('')}</div>
-   <div class="k">Mais frequentes do que no resto do debate da época</div>
+   <div class="k">${tr('Palavras que distinguem esta época das outras','Words that distinguish this era from the others')}</div>
+   <div class="cloud">${kw.map(x=>`<span style="font-size:${(15+Math.sqrt(x.ll/mx)*26).toFixed(0)}px;color:${x.ll/mx>.45?'var(--acc)':'inherit'}" data-tip="G² = ${fmt(x.ll,0)} · ${nf.format(x.n)} ${tr('ocorrências','occurrences')}">${esc(x.w)}</span>`).join('')}</div>
+   <div class="k">${tr('Mais frequentes do que no resto do debate da época','More frequent than in the rest of the debate of the era')}</div>
    <div style="font-size:15px">${bg.map(x=>`${esc(x.w)} <span class="sm">×${fmt(x.ratio,1)}</span>`).join(' · ')||'—'}</div>
-   <div class="k">Quem mais falou de Cuba</div>
-   <ul class="spk">${sp.length?sp.slice(0,6).map(s=>`<li><span>${esc(s.name)}${s.state?` <span class="sm">(${esc(s.state)})</span>`:''}</span><span class="sm">${esc(s.party||'')} · ${nf.format(s.n)}</span></li>`).join(''):'<li class="sm">Oradores não identificados no OCR desta época.</li>'}</ul>
+   <div class="k">${tr('Quem mais falou de Cuba','Who talked most about Cuba')}</div>
+   <ul class="spk">${sp.length?sp.slice(0,6).map(s=>`<li><span>${esc(s.name)}${s.state?` <span class="sm">(${esc(s.state)})</span>`:''}</span><span class="sm">${esc(partyL(s.party||''))} · ${nf.format(s.n)}</span></li>`).join(''):`<li class="sm">${tr('Oradores não identificados no OCR desta época.','Speakers not identified in the OCR of this era.')}</li>`}</ul>
   </div><div>
-   <div class="k">Na voz do Congresso</div>
-   ${qs.map(q=>`<blockquote>${esc(q.x)}<footer>${esc(q.who)} · ${esc(q.d)} · ${esc(SER[q.s]||q.s)}${q.l&&/^https:\/\//.test(q.l)?` · <a href="${esc(q.l)}">fonte</a>`:''}</footer></blockquote>`).join('')}
+   <div class="k">${tr('Na voz do Congresso','In the voice of Congress')}</div>
+   ${qs.map(q=>`<blockquote>${esc(q.x)}<footer>${esc(whoL(q.who))} · ${esc(q.d)} · ${esc(SER[q.s]||q.s)}${q.l&&/^https:\/\//.test(q.l)?` · <a href="${esc(q.l)}">${tr('fonte','source')}</a>`:''}</footer></blockquote>`).join('')}
   </div></div>`;
 }
 
@@ -911,63 +921,64 @@ function drawPD(){
   const labs=isD?A.desig_labels:A.frame_labels,keys=Object.keys(labs).sort((a,b)=>Math.max(d.Republicano[b],d.Democrata[b])-Math.max(d.Republicano[a],d.Democrata[a])).slice(0,8);
   const mob=W<700,L=mob?8:340,R=40,stk=mob||W-L<560,Tp=stk?74:58,rh=mob?50:44,H=Tp+keys.length*rh;svg.style.height=H+'px';
   const mx=Math.ceil(Math.max(...keys.flatMap(k=>[d.Republicano[k],d.Democrata[k]]))*1.08/10)*10,Xs=v=>L+v/mx*(W-L-R);
-  let o=`<circle cx="${L+6}" cy="12" r="6" fill="${C.acc}"/><text ${T_()} x="${L+18}" y="16" font-size="13" font-weight="600" fill="${C.ink}">republicanos (${nf.format(d.Republicano.n)} passagens)</text><circle cx="${L+(stk?6:250)}" cy="${stk?32:12}" r="6" fill="${C.ink}"/><text ${T_()} x="${L+(stk?18:262)}" y="${stk?36:16}" font-size="13" font-weight="600" fill="${C.ink}">democratas (${nf.format(d.Democrata.n)} passagens)</text>`;
+  let o=`<circle cx="${L+6}" cy="12" r="6" fill="${C.acc}"/><text ${T_()} x="${L+18}" y="16" font-size="13" font-weight="600" fill="${C.ink}">${tr(`republicanos (${nf.format(d.Republicano.n)} passagens)`,`Republicans (${nf.format(d.Republicano.n)} passages)`)}</text><circle cx="${L+(stk?6:250)}" cy="${stk?32:12}" r="6" fill="${C.ink}"/><text ${T_()} x="${L+(stk?18:262)}" y="${stk?36:16}" font-size="13" font-weight="600" fill="${C.ink}">${tr(`democratas (${nf.format(d.Democrata.n)} passagens)`,`Democrats (${nf.format(d.Democrata.n)} passages)`)}</text>`;
   for(let v=0;v<=mx;v+=mx>60?20:10)o+=`<line x1="${Xs(v)}" x2="${Xs(v)}" y1="${Tp-6}" y2="${H}" stroke="#000" stroke-opacity="${v?.1:.4}"/><text ${T_()} x="${Xs(v)}" y="${Tp-12}" text-anchor="middle" font-size="11" fill="${C.mid}">${v}</text>`;
-  keys.forEach((k,j)=>{const y=Tp+j*rh+rh/2+(mob?8:0),r=d.Republicano[k],dd=d.Democrata[k],lab=esc((labs[k]||k).replace(/ \(.*/,''));
+  keys.forEach((k,j)=>{const y=Tp+j*rh+rh/2+(mob?8:0),r=d.Republicano[k],dd=d.Democrata[k],lab=esc((isD?desigL(k):frameL(k)).replace(/ \(.*/,''));
     o+=mob?`<text ${T_()} x="${L}" y="${y-13}" font-size="12" fill="${C.ink}">${lab}</text>`:`<text ${T_()} x="${L-14}" y="${y+4}" text-anchor="end" font-size="14" fill="${C.ink}">${lab}</text>`;
     o+=`<line x1="${Xs(Math.min(r,dd))}" x2="${Xs(Math.max(r,dd))}" y1="${y}" y2="${y}" stroke="${C.grey}" stroke-width="3"/>`;
-    [[r,C.acc,'republicanos'],[dd,C.ink,'democratas']].forEach(([v,c,p],q)=>{const right=v>=(q?r:dd)||Xs(v)-L<34;o+=`<circle cx="${Xs(v)}" cy="${y}" r="8" fill="${c}" data-tip="${lab.replace(/&[^;]+;/g,'')} · ${p}\n${fmt(v,1)}${isD?' por 100 passagens':'% das passagens'}"/><text ${T_()} x="${Xs(v)+(right?13:-13)}" y="${y+4}" text-anchor="${right?'start':'end'}" font-size="12" font-weight="600" fill="${c}">${fmt(v,0)}</text>`})});
+    [[r,C.acc,tr('republicanos','Republicans')],[dd,C.ink,tr('democratas','Democrats')]].forEach(([v,c,p],q)=>{const right=v>=(q?r:dd)||Xs(v)-L<34;o+=`<circle cx="${Xs(v)}" cy="${y}" r="8" fill="${c}" data-tip="${lab.replace(/&[^;]+;/g,'')} · ${p}\n${fmt(v,1)}${isD?tr(' por 100 passagens',' per 100 passages'):tr('% das passagens','% of passages')}"/><text ${T_()} x="${Xs(v)+(right?13:-13)}" y="${y+4}" text-anchor="${right?'start':'end'}" font-size="12" font-weight="600" fill="${c}">${fmt(v,0)}</text>`})});
   svg.innerHTML=o;
 }
 function drawParty(){
   const eras=A.eras.filter(e=>A.party_era[e.key].known>=60),groups=new Set();
   eras.forEach(e=>Object.keys(A.party_era[e.key].shares).forEach(g=>groups.add(g)));
-  $('partLeg').innerHTML=PORD.filter(g=>groups.has(g)).map(g=>`<span><i style="background:${PCOL[g]}"></i>${esc(g)}</span>`).join('')+'<span><i style="background:#fff;box-shadow:0 0 0 1px #111;width:4px"></i>% de lugares democratas</span>';
+  $('partLeg').innerHTML=PORD.filter(g=>groups.has(g)).map(g=>`<span><i style="background:${PCOL[g]}"></i>${esc(partyL(g))}</span>`).join('')+`<span><i style="background:#fff;box-shadow:0 0 0 1px #111;width:4px"></i>${tr('% de lugares democratas','% of Democratic seats')}</span>`;
   $('partBars').innerHTML=eras.map(e=>{const P=A.party_era[e.key],seat=(P.seats||{}).Democrata;
-    const segs=Object.entries(P.shares).sort((a,b)=>PORD.indexOf(a[0])-PORD.indexOf(b[0])).map(([g,v])=>`<i style="width:${v}%;background:${PCOL[g]||'#999'}" data-tip="${esc(g)} · ${e.start}–${e.end}\n${fmt(v,1)}% das passagens com partido; ${fmt((P.seats||{})[g],1)}% dos lugares"></i>`).join('');
-    return `<div class="pbar"><span>${e.start}–${e.end}<br><span class="sm">${nf.format(P.known)} de ${nf.format(P.n)} com partido</span></span><div class="bar">${segs}${seat!=null?`<s style="left:${seat}%;background:#fff;box-shadow:0 0 0 1px #111" data-tip="Democratas: ${fmt(seat,1)}% dos lugares"></s>`:''}</div></div>`}).join('');
+    const segs=Object.entries(P.shares).sort((a,b)=>PORD.indexOf(a[0])-PORD.indexOf(b[0])).map(([g,v])=>`<i style="width:${v}%;background:${PCOL[g]||'#999'}" data-tip="${esc(partyL(g))} · ${e.start}–${e.end}\n${fmt(v,1)}% ${tr('das passagens com partido','of passages with a party')}; ${fmt((P.seats||{})[g],1)}% ${tr('dos lugares','of seats')}"></i>`).join('');
+    return `<div class="pbar"><span>${e.start}–${e.end}<br><span class="sm">${tr(`${nf.format(P.known)} de ${nf.format(P.n)} com partido`,`${nf.format(P.known)} of ${nf.format(P.n)} with a party`)}</span></span><div class="bar">${segs}${seat!=null?`<s style="left:${seat}%;background:#fff;box-shadow:0 0 0 1px #111" data-tip="${tr('Democratas','Democrats')}: ${fmt(seat,1)}% ${tr('dos lugares','of seats')}"></s>`:''}</div></div>`}).join('');
   const P3=A.party_era.e3,sh=Math.round(P3.shares.Democrata),se=Math.round(P3.seats.Democrata),kn=Math.round(P3.known/P3.n*100);
   $('dots69').innerHTML=dots100(sh,C.ink,17,6.2)+`<line x1="0" x2="170" y1="${Math.round(se/10)*17}" y2="${Math.round(se/10)*17}" stroke="${C.acc}" stroke-width="2.5"/>`;
   $('n69').textContent=sh+'%';
-  $('t69').innerHTML=`das passagens com partido identificado em 1848–1861 são de democratas, que tinham <b style="color:var(--acc)">${se}% dos lugares</b> (linha vermelha). Coerente com a anexação de Cuba como projeto do partido e do Sul esclavagista. Só ${kn}% das passagens dessa época têm orador com partido identificado.`;
+  $('t69').innerHTML=tr(`das passagens com partido identificado em 1848–1861 são de democratas, que tinham <b style="color:var(--acc)">${se}% dos lugares</b> (linha vermelha). Coerente com a anexação de Cuba como projeto do partido e do Sul esclavagista. Só ${kn}% das passagens dessa época têm orador com partido identificado.`,`of passages with an identified party in 1848–1861 come from Democrats, who held <b style="color:var(--acc)">${se}% of the seats</b> (red line). Consistent with the annexation of Cuba as a project of the party and the slaveholding South. Only ${kn}% of passages from that era have a speaker with an identified party.`);
   $('pR').textContent=fmt(A.desig_party.e11.Republicano.regime_castro,0);$('pD').textContent=fmt(A.desig_party.e11.Democrata.regime_castro,0);
 }
 
 /* ---------- 10. metodologia */
+const CLS_EN={ok:'Analyzable passage',list:'List of countries (4 or more names within ±120 characters)',guantanamo:'Detention at Guantánamo after 2001',legal:'Legislative text (section, pursuant, amended…)',venue:'Havana as a conference venue (Havana Charter…)',index:'Volume index'};
 const CLS={ok:['Passagem analisável','sim','sim'],list:['Lista de países (4 ou mais nomes a ±120 caracteres)','sim','não'],guantanamo:['Detenção em Guantánamo depois de 2001','sim','não'],legal:['Texto legislativo (section, pursuant, amended…)','sim','não'],venue:['Havana como local de conferências (Havana Charter…)','sim','não'],index:['Índice de volume','não','não']};
 function drawMeth(){
-  const S=A.series_summary,src={annals:'OCR das digitalizações em microfilme do Internet Archive',register:'OCR do Internet Archive (primeira série de microfilme)',globe:'OCR do Internet Archive + 7 volumes digitalizados pela Google (1870–1872)',record:'Stanford, Parsed Speeches (1873–2017) + govinfo, HTML diário (2017–2026)'};
+  const S=A.series_summary,src=LANG==='en'?{annals:'OCR of the Internet Archive microfilm scans',register:'Internet Archive OCR (first microfilm series)',globe:'Internet Archive OCR + 7 volumes digitized by Google (1870–1872)',record:'Stanford, Parsed Speeches (1873–2017) + govinfo, daily HTML (2017–2026)'}:{annals:'OCR das digitalizações em microfilme do Internet Archive',register:'OCR do Internet Archive (primeira série de microfilme)',globe:'OCR do Internet Archive + 7 volumes digitalizados pela Google (1870–1872)',record:'Stanford, Parsed Speeches (1873–2017) + govinfo, HTML diário (2017–2026)'};
   $('srcTable').tBodies[0].innerHTML=Object.keys(SER).map(k=>`<tr><td><i>${SER[k]}</i></td><td>${S[k].first}–${S[k].last}</td><td>${src[k]}</td><td class="n">${fmt(S[k].words/1e6,1)} M</td><td class="n">${nf.format(S[k].passages)}</td></tr>`).join('');
   const tot=Object.values(A.classes).reduce((a,b)=>a+b,0);
-  $('clsTable').tBodies[0].innerHTML=Object.entries(CLS).map(([k,[d,at,rt]])=>`<tr><td><code>${k}</code></td><td>${d}</td><td class="n">${nf.format(A.classes[k]||0)}</td><td>${at}</td><td>${rt}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td class="n"><b>${nf.format(tot)}</b></td><td></td><td></td></tr>`;
-  $('eraTable').tBodies[0].innerHTML=A.eras.map(e=>`<tr><td><code>${e.key}</code></td><td>${e.start}–${e.end}</td><td>${esc(e.label)}</td><td class="n">${nf.format(A.frames_era[e.key].n)}</td></tr>`).join('');
+  $('clsTable').tBodies[0].innerHTML=Object.entries(CLS).map(([k,[d,at,rt]])=>`<tr><td><code>${k}</code></td><td>${tr(d,CLS_EN[k])}</td><td class="n">${nf.format(A.classes[k]||0)}</td><td>${tr(at,at==='sim'?'yes':'no')}</td><td>${tr(rt,rt==='sim'?'yes':'no')}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td class="n"><b>${nf.format(tot)}</b></td><td></td><td></td></tr>`;
+  $('eraTable').tBodies[0].innerHTML=A.eras.map(e=>`<tr><td><code>${e.key}</code></td><td>${e.start}–${e.end}</td><td>${esc(eraLab(e))}</td><td class="n">${nf.format(A.frames_era[e.key].n)}</td></tr>`).join('');
   const Lx=X.lexicon;
   $('dictF').tBodies[0].innerHTML=Object.entries(Lx.frames).map(([k,v])=>`<tr><td class="name">${esc(short(k))}</td><td>${esc(v)}</td></tr>`).join('');
-  $('dictD').tBodies[0].innerHTML=Object.entries(Lx.desig).map(([k,v])=>`<tr><td class="name">${esc(A.desig_labels[k]||k)}</td><td>${esc(v)}</td></tr>`).join('');
-  const SL={hostil:'Hostilidade',simpatia:'Simpatia',tutela:'Tutela',alvo_espanha:'Alvo: Espanha',alvo_governo:'Alvo: governo cubano',alvo_povo:'Alvo: povo cubano'};
-  $('dictS').tBodies[0].innerHTML=Object.entries(Lx.stance).map(([k,v])=>`<tr><td class="name">${SL[k]}</td><td>${esc(v)}</td></tr>`).join('')+Lx.towns.map((v,i)=>`<tr><td class="name">Localidade dos EUA ${i+1}</td><td>${esc(v)}</td></tr>`).join('');
+  $('dictD').tBodies[0].innerHTML=Object.entries(Lx.desig).map(([k,v])=>`<tr><td class="name">${esc(desigL(k))}</td><td>${esc(v)}</td></tr>`).join('');
+  const SL=LANG==='en'?{hostil:'Hostility',simpatia:'Sympathy',tutela:'Tutelage',alvo_espanha:'Target: Spain',alvo_governo:'Target: Cuban government',alvo_povo:'Target: Cuban people'}:{hostil:'Hostilidade',simpatia:'Simpatia',tutela:'Tutela',alvo_espanha:'Alvo: Espanha',alvo_governo:'Alvo: governo cubano',alvo_povo:'Alvo: povo cubano'};
+  $('dictS').tBodies[0].innerHTML=Object.entries(Lx.stance).map(([k,v])=>`<tr><td class="name">${SL[k]}</td><td>${esc(v)}</td></tr>`).join('')+Lx.towns.map((v,i)=>`<tr><td class="name">${tr('Localidade dos EUA','U.S. place name')} ${i+1}</td><td>${esc(v)}</td></tr>`).join('');
 }
 function drawPipe(){
   const svg=$('pipe'),W=svg.clientWidth;if(!W)return;
-  const src=[['Internet Archive','Annals, Register, Globe · OCR'],['Stanford','Record 1873–2017 · discursos'],['govinfo','Record 2017–2026 · HTML diário'],['Voteview','membros e partidos']];
-  const ext=[['early_extract.py','páginas, colunas, datas, oradores'],['extract_hein.py','discursos com Cuba + palavras/ano'],['crec_extract.py','intervenções, oradores, partidos'],['background.py','amostra aleatória de comparação']];
-  const out=[['analyze.py','analysis.json: atenção, keyness, partidos'],['site_extra.py','extra.json: bandeira, temas, rede'],['make_text.py','text.js, explorer.json'],['export_tables.py','data/: passagens e tabelas CSV']];
+  const src=[['Internet Archive','Annals, Register, Globe · OCR'],['Stanford',tr('Record 1873–2017 · discursos','Record 1873–2017 · speeches')],['govinfo',tr('Record 2017–2026 · HTML diário','Record 2017–2026 · daily HTML')],['Voteview',tr('membros e partidos','members and parties')]];
+  const ext=[['early_extract.py',tr('páginas, colunas, datas, oradores','pages, columns, dates, speakers')],['extract_hein.py',tr('discursos com Cuba + palavras/ano','speeches with Cuba + words/year')],['crec_extract.py',tr('intervenções, oradores, partidos','speeches, speakers, parties')],['background.py',tr('amostra aleatória de comparação','random comparison sample')]];
+  const out=[['analyze.py',tr('analysis.json: atenção, keyness, partidos','analysis.json: attention, keyness, parties')],['site_extra.py',tr('extra.json: bandeira, temas, rede','extra.json: flag, themes, network')],['make_text.py','text.js, explorer.json'],['export_tables.py',tr('data/: passagens e tabelas CSV','data/: passages and CSV tables')]];
   const links=[[0,0],[1,1],[2,2],[3,0],[3,2],[0,3],[1,3],[2,3]];
   let o='';
   const node=(x,y,a,b,red,anchor)=>`<circle cx="${x}" cy="${y}" r="6" fill="${red?C.acc:C.ink}"/><text ${T_()} x="${anchor==='end'?x-14:x+14}" y="${y-2}" text-anchor="${anchor||'start'}" font-size="14" font-weight="600" fill="${C.ink}">${a}</text><text ${T_()} x="${anchor==='end'?x-14:x+14}" y="${y+15}" text-anchor="${anchor||'start'}" font-size="12" fill="${C.mid}">${b}</text>`;
   if(W>=1100){
     const H=470;svg.style.height=H+'px';const ys=i=>72+i*104,c1=Math.max(200,W*.17),c2=c1+120,port=c2+250,cx=port+140,cy=228,c4=cx+170;
     const nodeL=(x,y,a,b)=>`<circle cx="${x}" cy="${y}" r="6" fill="${C.ink}"/><text ${T_()} x="${x-14}" y="${y-2}" text-anchor="end" font-size="14" font-weight="600" fill="${C.ink}">${a}</text><text ${T_()} x="${x-14}" y="${y+15}" text-anchor="end" font-size="12" fill="${C.mid}">${b}</text>`;
-    o+=[['Fontes',c1,'end'],['Extração',c2,'start'],['Corpus',cx,'middle'],['Análise e saídas',c4,'start']].map(([t,x,a])=>`<text ${T_()} x="${a==='end'?x-14:x}" y="22" text-anchor="${a}" font-size="12" font-weight="600" letter-spacing="1.2" fill="${C.ink}">${t.toUpperCase()}</text>`).join('');
+    o+=[[tr('Fontes','Sources'),c1,'end'],[tr('Extração','Extraction'),c2,'start'],['Corpus',cx,'middle'],[tr('Análise e saídas','Analysis and outputs'),c4,'start']].map(([t,x,a])=>`<text ${T_()} x="${a==='end'?x-14:x}" y="22" text-anchor="${a}" font-size="12" font-weight="600" letter-spacing="1.2" fill="${C.ink}">${t.toUpperCase()}</text>`).join('');
     links.forEach(([a,b])=>{const d=b===3||a===3;o+=`<path d="M${c1} ${ys(a)} C${c1+60} ${ys(a)} ${c2-60} ${ys(b)} ${c2} ${ys(b)}" fill="none" stroke="${d?C.grey:C.ink}" stroke-width="1.2" stroke-dasharray="${d?'4 4':''}"/>`});
     ext.forEach((e,i)=>{if(i<3)o+=`<path d="M${port} ${ys(i)} C${port+70} ${ys(i)} ${cx-110} ${cy} ${cx-56} ${cy}" fill="none" stroke="${C.ink}" stroke-width="1.2"/>`});
     o+=`<path d="M${port} ${ys(3)} C${port+160} ${ys(3)+60} ${c4-90} ${ys(0)} ${c4} ${ys(0)}" fill="none" stroke="${C.grey}" stroke-width="1.2" stroke-dasharray="4 4"/>`;
     out.forEach((e,i)=>{o+=`<path d="M${cx+56} ${cy} C${cx+100} ${cy} ${c4-70} ${ys(i)} ${c4} ${ys(i)}" fill="none" stroke="${C.ink}" stroke-width="1.2"/>`});
     src.forEach((s,i)=>o+=nodeL(c1,ys(i),s[0],s[1]));ext.forEach((s,i)=>o+=node(c2,ys(i),s[0],s[1])+`<circle cx="${port}" cy="${ys(i)}" r="3" fill="${i<3?C.ink:C.grey}"/>`);out.forEach((s,i)=>o+=node(c4,ys(i),s[0],s[1]));
-    o+=`<circle cx="${cx}" cy="${cy}" r="56" fill="${C.acc}"/><text ${T_()} x="${cx}" y="${cy-6}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${nf.format(A.n_total)}</text><text ${T_()} x="${cx}" y="${cy+14}" text-anchor="middle" font-size="12" fill="#fff">passagens</text><text ${T_()} x="${cx}" y="${cy+82}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.ink}">build_corpus.py</text><text ${T_()} x="${cx}" y="${cy+99}" text-anchor="middle" font-size="12" fill="${C.mid}">janelas, falsos positivos, anotação</text>`;
+    o+=`<circle cx="${cx}" cy="${cy}" r="56" fill="${C.acc}"/><text ${T_()} x="${cx}" y="${cy-6}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${nf.format(A.n_total)}</text><text ${T_()} x="${cx}" y="${cy+14}" text-anchor="middle" font-size="12" fill="#fff">${tr('passagens','passages')}</text><text ${T_()} x="${cx}" y="${cy+82}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.ink}">build_corpus.py</text><text ${T_()} x="${cx}" y="${cy+99}" text-anchor="middle" font-size="12" fill="${C.mid}">${tr('janelas, falsos positivos, anotação','windows, false positives, annotation')}</text>`;
   }else{
-    const groups=[['Fontes',src],['Extração',ext],null,['Análise e saídas',out]];let y=24;
-    groups.forEach(g=>{if(!g){y+=20;o+=`<circle cx="60" cy="${y+46}" r="46" fill="${C.acc}"/><text ${T_()} x="60" y="${y+42}" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">${nf.format(A.n_total)}</text><text ${T_()} x="60" y="${y+60}" text-anchor="middle" font-size="11" fill="#fff">passagens</text><text ${T_()} x="122" y="${y+42}" font-size="14" font-weight="600" fill="${C.ink}">build_corpus.py</text><text ${T_()} x="122" y="${y+59}" font-size="12" fill="${C.mid}">janelas, falsos positivos, anotação</text>`;y+=112;return}
+    const groups=[[tr('Fontes','Sources'),src],[tr('Extração','Extraction'),ext],null,[tr('Análise e saídas','Analysis and outputs'),out]];let y=24;
+    groups.forEach(g=>{if(!g){y+=20;o+=`<circle cx="60" cy="${y+46}" r="46" fill="${C.acc}"/><text ${T_()} x="60" y="${y+42}" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">${nf.format(A.n_total)}</text><text ${T_()} x="60" y="${y+60}" text-anchor="middle" font-size="11" fill="#fff">${tr('passagens','passages')}</text><text ${T_()} x="122" y="${y+42}" font-size="14" font-weight="600" fill="${C.ink}">build_corpus.py</text><text ${T_()} x="122" y="${y+59}" font-size="12" fill="${C.mid}">${tr('janelas, falsos positivos, anotação','windows, false positives, annotation')}</text>`;y+=112;return}
       o+=`<text ${T_()} x="8" y="${y}" font-size="12" font-weight="600" letter-spacing="1.2" fill="${C.ink}">${g[0].toUpperCase()}</text>`;y+=26;const y0=y;
       g[1].forEach(s=>{o+=node(14,y,s[0],s[1]);y+=50});o+=`<line x1="14" x2="14" y1="${y0}" y2="${y-50}" stroke="${C.ink}"/><line x1="14" x2="14" y1="${y-44}" y2="${y-14}" stroke="${C.ink}" stroke-dasharray="3 3"/>`;y+=10});
     svg.style.height=y+'px';
@@ -985,18 +996,23 @@ function applyF(){
 }
 function renderPage(){
   const sl=filtered.slice(page*25,(page+1)*25);
-  $('res').insertAdjacentHTML('beforeend',sl.map(r=>`<article class="card"><div class="meta"><b>${esc(r.d.replace(/-00/g,''))}</b><span>${esc(SER[r.s])}</span>${r.sp?`<span>${esc(r.sp)}${r.st?` (${esc(r.st)})`:''}${r.pa?` · ${esc(r.pa)}`:''}</span>`:''}${r.ch?`<span>${r.ch==='S'?'Senado':r.ch==='H'?'Câmara':''}</span>`:''}</div><p>${hl(r.x)}</p><div class="tags">${r.f.map(f=>`<span>${esc(short(f))}</span>`).join('')}${r.l&&/^https:\/\//.test(r.l)?`<a style="margin-left:auto" href="${esc(r.l)}">ver na fonte</a>`:''}</div></article>`).join(''));
+  $('res').insertAdjacentHTML('beforeend',sl.map(r=>`<article class="card"><div class="meta"><b>${esc(r.d.replace(/-00/g,''))}</b><span>${esc(SER[r.s])}</span>${r.sp?`<span>${esc(r.sp)}${r.st?` (${esc(r.st)})`:''}${r.pa?` · ${esc(partyL(r.pa))}`:''}</span>`:''}${r.ch?`<span>${r.ch==='S'?tr('Senado','Senate'):r.ch==='H'?tr('Câmara','House'):''}</span>`:''}</div><p>${hl(r.x)}</p><div class="tags">${r.f.map(f=>`<span>${esc(short(f))}</span>`).join('')}${r.l&&/^https:\/\//.test(r.l)?`<a style="margin-left:auto" href="${esc(r.l)}">${tr('ver na fonte','view source')}</a>`:''}</div></article>`).join(''));
   page++;
-  $('count').textContent=`${nf.format(filtered.length)} passagens${filtered.length?` · a mostrar ${nf.format(Math.min(page*25,filtered.length))}`:''}`;
+  $('count').textContent=`${nf.format(filtered.length)} ${tr('passagens','passages')}${filtered.length?` · ${tr('a mostrar','showing')} ${nf.format(Math.min(page*25,filtered.length))}`:''}`;
   $('more').hidden=page*25>=filtered.length;
+}
+function fillOpts(){
+  const ids=['fEra','fPar','fFr'],keep=ids.map(id=>$(id).value);
+  $('fEra').innerHTML=`<option value="">${tr('Todas','All')}</option>`+A.eras.map(e=>`<option value="${e.key}">${e.start}–${e.end} · ${esc(eraLab(e))}</option>`).join('');
+  $('fPar').innerHTML=`<option value="">${tr('Todos','All')}</option>`+[...new Set(E.map(r=>r.pa).filter(Boolean))].sort().map(p=>`<option value="${esc(p)}">${esc(partyL(p))}</option>`).join('');
+  $('fFr').innerHTML=`<option value="">${tr('Todos','All')}</option>`+Object.keys(A.frame_labels).map(k=>`<option value="${k}">${esc(frameL(k))}</option>`).join('');
+  ids.forEach((id,i)=>{$(id).value=keep[i]});
 }
 function bootE(){
   const by={};E.forEach(r=>{(by[r.e]=by[r.e]||[]).push(r)});
   Object.values(by).forEach(a=>a.sort((x,y)=>(y.g.length*2+y.f.length)-(x.g.length*2+x.f.length)));
   const ks=A.eras.map(e=>e.key);for(let i=0;DEF.length<E.length;i++)ks.forEach(k=>{if(by[k]&&by[k][i])DEF.push(by[k][i])});
-  $('fEra').innerHTML='<option value="">Todas</option>'+A.eras.map(e=>`<option value="${e.key}">${e.start}–${e.end} · ${esc(e.label)}</option>`).join('');
-  $('fPar').innerHTML='<option value="">Todos</option>'+[...new Set(E.map(r=>r.pa).filter(Boolean))].sort().map(p=>`<option>${esc(p)}</option>`).join('');
-  $('fFr').innerHTML='<option value="">Todos</option>'+Object.entries(A.frame_labels).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+  fillOpts();
   ['q','fEra','fSer','fPar','fFr'].forEach(id=>$(id).addEventListener('input',applyF));
   $('more').addEventListener('click',renderPage);
   applyF();
@@ -1005,32 +1021,30 @@ async function loadE(){
   const r=await fetch('data/explorer.json');if(!r.ok)throw new Error('HTTP '+r.status);
   if(!r.body||!r.body.getReader)return r.json();
   const rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('count').textContent=`A carregar passagens… ${fmt(got/1e6,1)} MB`}
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('count').textContent=`${tr('A carregar passagens…','Loading passages…')} ${fmt(got/1e6,1)} MB`}
   const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
   return JSON.parse(new TextDecoder().decode(all));
 }
 
 /* ---------- copiar */
-document.querySelectorAll('.copy').forEach(b=>b.dataset.l=b.textContent);
-document.addEventListener('click',async ev=>{const b=ev.target.closest('.copy');if(!b)return;const el=$(b.dataset.copy);if(!el)return;
-  try{await navigator.clipboard.writeText(el.innerText.trim());b.textContent='Copiado'}
-  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado: use Ctrl+C'}
-  setTimeout(()=>{b.textContent=b.dataset.l},2600)});
-{const d=new Date(),M=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'];document.querySelectorAll('.today').forEach(s=>s.textContent=`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`)}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('.copy');if(!b)return;const el=$(b.dataset.copy);if(!el)return;if(!b.dataset.busy)b.dataset.l=b.textContent;b.dataset.busy=1;
+  try{await navigator.clipboard.writeText(el.innerText.trim());b.textContent=tr('Copiado','Copied')}
+  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=tr('Selecionado: use Ctrl+C','Selected: press Ctrl+C')}
+  setTimeout(()=>{b.textContent=b.dataset.l;delete b.dataset.busy},2600)});
+function fillToday(){const d=new Date(),M=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'],ME=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];document.querySelectorAll('.today').forEach(s=>s.textContent=`${d.getDate()} ${(LANG==='en'?ME:M)[d.getMonth()]} ${d.getFullYear()}`)}
 
 /* ---------- arranque */
 function drawAll(){drawFlag();drawStep();drawBump();drawNet();drawMult();drawBub();drawSlope();drawStance();drawReg();drawPD();drawPipe()}
-function boot(){
-  for(const [id,h] of Object.entries(TXT.html||{})){const el=$(id);if(el)el.innerHTML=h}
+function render(){
   const S=A.series_summary,words=Object.values(S).reduce((a,b)=>a+b.words,0);
   $('fPass').textContent=nf.format(A.n_total-(A.classes.index||0));
   $('fMen').textContent=nf.format(Object.values(S).reduce((a,b)=>a+b.mentions,0));
   $('fWords').textContent=fmt(words/1e9,2);
-  $('fPeak').textContent=fmt(A.peaks[0].rate,0);$('fPeakL').textContent=`menções por milhão de palavras em ${A.peaks[0].y}, o pico`;
+  $('fPeak').textContent=fmt(A.peaks[0].rate,0);$('fPeakL').textContent=tr(`menções por milhão de palavras em ${A.peaks[0].y}, o pico`,`mentions per million words in ${A.peaks[0].y}, the peak`);
   const D=A.desig_era;
-  $('mk1').textContent=` ${fmt(D.e5.ilha_de_cuba,0)} por 100 passagens em 1895–1902; ${fmt(D.e12.ilha_de_cuba,0)} em 2017–2026`;
-  $('mk2').textContent=` ${fmt(D.e11.regime_castro+D.e11.regime_cubano,0)} por 100 passagens em 2014–2016`;
-  $('mk3').textContent=` ${fmt(D.e11.povo_cubano,0)} por 100 passagens em 2014–2016`;
+  $('mk1').textContent=tr(` ${fmt(D.e5.ilha_de_cuba,0)} por 100 passagens em 1895–1902; ${fmt(D.e12.ilha_de_cuba,0)} em 2017–2026`,` ${fmt(D.e5.ilha_de_cuba,0)} per 100 passages in 1895–1902; ${fmt(D.e12.ilha_de_cuba,0)} in 2017–2026`);
+  $('mk2').textContent=` ${fmt(D.e11.regime_castro+D.e11.regime_cubano,0)} ${tr('por 100 passagens em','per 100 passages in')} 2014–2016`;
+  $('mk3').textContent=` ${fmt(D.e11.povo_cubano,0)} ${tr('por 100 passagens em','per 100 passages in')} 2014–2016`;
   drawGantt();drawPeaks();drawYears();drawArcs();drawNames();drawWords();drawRiver();drawEra();drawParty();drawMeth();
   const all=A.eras.map(e=>e.key);
   chips($('netChips'),['1789–1958','1959–2026'],st.net,k=>k,k=>{st.net=k;st.netSel=null;drawNet()});
@@ -1038,14 +1052,40 @@ function boot(){
   chips($('eraChips2'),all,st.e2,eraChip,k=>{st.e2=k;drawEra()});
   chips($('eraChips4'),all,st.e4,eraChip,k=>{st.e4=k;drawReg()});
   chips($('eraChips3'),['e8','e9','e10','e11','e12'],st.e3,eraChip,k=>{st.e3=k;drawPD()});
-  chips($('pdMode'),['desig','frames'],st.pd,k=>k==='desig'?'Formas de nomear':'Enquadramentos',k=>{st.pd=k;drawPD()});
-  let lastW=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w===lastW)return;lastW=w;drawAll()});ro.observe(document.body);
+  chips($('pdMode'),['desig','frames'],st.pd,k=>k==='desig'?tr('Formas de nomear','Ways of naming'):tr('Enquadramentos','Frames'),k=>{st.pd=k;drawPD()});
   drawAll();
 }
+function boot(){
+  render();
+  let lastW=document.body.clientWidth;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w===lastW)return;lastW=w;drawAll()});ro.observe(document.body);
+}
+const PT0={},PTA={};
+function setLang(l){
+  LANG=l==='en'?'en':'pt';LOC=LANG==='en'?'en-US':'pt-PT';nf=new Intl.NumberFormat(LOC);
+  document.documentElement.lang=LANG;
+  const S=I.static||{},ST=S.t||{},SA=S.a||{};
+  document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(!(k in PT0))PT0[k]=el.innerHTML;el.innerHTML=LANG==='en'&&ST[k]!=null?ST[k]:PT0[k]});
+  document.querySelectorAll('[data-ia]').forEach(el=>{const k=el.dataset.ia,en=SA[k]||{};PTA[k]=PTA[k]||{};for(const a in en){if(!(a in PTA[k]))PTA[k][a]=el.getAttribute(a);el.setAttribute(a,LANG==='en'?en[a]:PTA[k][a])}});
+  for(const [id,h] of Object.entries(TXT.html||{})){const el=$(id);if(el)el.innerHTML=LANG==='en'&&I.html&&I.html[id]?I.html[id]:h}
+  fillToday();
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  if(!E&&!/:/.test($('count').textContent))$('count').textContent=tr('A carregar passagens…','Loading passages…');
+  hideTip();
+  if(A)render();
+  if(E){fillOpts();applyF()}
+  try{localStorage.setItem('cuba-lang',LANG)}catch(e){}
+}
+function initLang(){
+  const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='pt')return q;
+  try{const v=localStorage.getItem('cuba-lang');if(v==='en'||v==='pt')return v}catch(e){}
+  return /^pt\b/i.test(navigator.language||'pt')?'pt':'en';
+}
+document.querySelector('.langs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
+setLang(initLang());
 Promise.all([fetch('data/analysis.json').then(r=>r.json()),fetch('data/extra.json').then(r=>r.json())])
   .then(([a,x])=>{A=a;X=x;boot();return loadE()})
   .then(e=>{E=e;bootE()})
-  .catch(err=>{$('count').textContent='Não foi possível carregar os dados: '+err.message;console.error(err)});
+  .catch(err=>{$('count').textContent=tr('Não foi possível carregar os dados: ','Could not load the data: ')+err.message;console.error(err)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
